@@ -7,7 +7,11 @@ and testing the behavior that matters to callers.
 
 ## Version 1.0
 
-Read the [formal specification](SPECIFICATION.md) for requirements, recommendations and permitted exceptions.
+Read the [formal specification](SPECIFICATION.md) for requirements and exceptions.
+Use the [one-page review sheet](assets/review-sheet.pdf) for a quick pass through a change.
+
+The [web reader](web/README.md) lets you search both editions by rule ID or keyword.
+To read offline, download the repository and open `index.html`.
 
 | Resource | English | Svenska |
 |---|---|---|

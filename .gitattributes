@@ -4,3 +4,5 @@ sv/AGENTS.md -text
 sv/ApiKlientExempel.cs -text
 sv/Kodgranskningschecklista.md -text
 sv/.editorconfig -text
+
+*.pdf binary
