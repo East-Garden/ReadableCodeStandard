@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img">
+<title>EastGarden Readable Code Standard</title>
+<defs>
+<linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="5" y1="20" x2="109" y2="94">
+<stop stop-color="#287DFC"/><stop offset=".54" stop-color="#1BB9EA"/><stop offset="1" stop-color="#2DCEB1"/>
+</linearGradient>
+</defs>
+<g fill="none" stroke="url(#ink)" stroke-width="8" stroke-linejoin="round">
+  <path d="M60 106 Q40 92 8 94 V17 Q40 15 60 29 Q80 15 112 17 V94 Q80 92 60 106 Z M60 29 V106"/>
+  <path d="M45 43 26 56 45 70 M75 43 94 56 75 70" stroke-linejoin="miter"/>
+</g>
+</svg>

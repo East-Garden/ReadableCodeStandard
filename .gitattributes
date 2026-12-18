@@ -1,0 +1,6 @@
+# Keep the standard and its companion files byte-stable across platforms.
+sv/Standard.md -text
+sv/AGENTS.md -text
+sv/ApiKlientExempel.cs -text
+sv/Kodgranskningschecklista.md -text
+sv/.editorconfig -text
