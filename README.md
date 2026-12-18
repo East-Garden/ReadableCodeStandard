@@ -7,6 +7,8 @@ and testing the behavior that matters to callers.
 
 ## Version 1.0
 
+Read the [formal specification](SPECIFICATION.md) for requirements, recommendations and permitted exceptions.
+
 | Resource | English | Svenska |
 |---|---|---|
 | Practical guide | [38 chapters](en/Standard.md) | [Fullständig standard](sv/Standard.md) |

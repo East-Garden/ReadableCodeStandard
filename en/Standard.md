@@ -1,6 +1,6 @@
 # EastGarden Readable Code Standard
 
-Version 1.0 · 15 December 2026 · [Swedish original](../sv/Standard.md)
+Version 1.0 · 15 December 2026 · [Formal specification](../SPECIFICATION.md) · [Swedish original](../sv/Standard.md)
 
 Make each use case easy to follow from top to bottom. Use types and visibility to control what code
 may change and where it may persist those changes. Start with the project's instructions and affected
