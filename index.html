@@ -1,0 +1,2295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EastGarden Readable Code Standard</title>
+  <meta name="description" content="Search the EastGarden Readable Code Standard for C# and .NET. Read practical examples and formal requirements for 271 rules.">
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="web/reader.css">
+  <script defer src="web/reader.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Projects">
+      <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="42" height="42">East<span>Garden</span></a>
+      <a href="https://github.com/East-Garden/EastGuard">EastGuard</a>
+      <a href="https://github.com/East-Garden/ReadableCodeStandard">GitHub</a>
+    </nav>
+    <h1>Readable Code Standard</h1>
+    <p>C# and .NET <i>·</i> Version 1.0 <i>·</i> 271 rules</p>
+  </div>
+</header>
+<div class="toolbar">
+  <div class="wrap">
+    <label>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" aria-label="Search rules by ID or keyword" placeholder="Search rules">
+    </label>
+    <div class="modes" role="group" aria-label="Edition">
+      <button aria-pressed="true" data-mode="guide">Practical guide</button>
+      <button aria-pressed="false" data-mode="formal">Specification</button>
+    </div>
+    <a class="checklist" href="https://github.com/East-Garden/ReadableCodeStandard/blob/main/en/Review.md">Review checklist</a>
+    <select aria-label="Jump to chapter"><option value="">Chapters</option><option value="chapter-1">1. Code flow and conditions</option>
+<option value="chapter-2">2. Computed properties on domain models</option>
+<option value="chapter-3">3. Mutability and assignments</option>
+<option value="chapter-4">4. The database boundary</option>
+<option value="chapter-5">5. Methods and responsibilities</option>
+<option value="chapter-6">6. Naming</option>
+<option value="chapter-7">7. Variables, types and intermediate results</option>
+<option value="chapter-8">8. Conditions and control flow</option>
+<option value="chapter-9">9. LINQ, iteration and collections</option>
+<option value="chapter-10">10. Domain models and business rules</option>
+<option value="chapter-11">11. Records, value objects and API contracts</option>
+<option value="chapter-12">12. Interfaces, dependencies and registration</option>
+<option value="chapter-13">13. Duplication, reuse and generic code</option>
+<option value="chapter-14">14. Error handling and validation</option>
+<option value="chapter-15">15. Null handling and compiler warnings</option>
+<option value="chapter-16">16. Asynchronous work, parallelism and cancellation</option>
+<option value="chapter-17">17. Entity Framework Core and database access</option>
+<option value="chapter-18">18. Architecture, layers and project structure</option>
+<option value="chapter-19">19. Design patterns</option>
+<option value="chapter-20">20. API design and contracts</option>
+<option value="chapter-21">21. Blazor and Razor components</option>
+<option value="chapter-22">22. Blazor forms, validation and saving</option>
+<option value="chapter-23">23. Razor markup, CSS and reusable components</option>
+<option value="chapter-24">24. Test strategy and scope</option>
+<option value="chapter-25">25. Test structure, naming and readability</option>
+<option value="chapter-26">26. Test doubles, test data and parameterized tests</option>
+<option value="chapter-27">27. Integration and database tests</option>
+<option value="chapter-28">28. API tests and external integrations</option>
+<option value="chapter-29">29. Blazor tests and UI verification</option>
+<option value="chapter-30">30. Regression tests, verification and agent authority</option>
+<option value="chapter-31">31. Comments and documentation in code</option>
+<option value="chapter-32">32. Code formatting</option>
+<option value="chapter-33">33. Class structure, namespaces and files</option>
+<option value="chapter-34">34. Type checks, return values and helper methods in C#</option>
+<option value="chapter-35">35. Working in existing codebases</option>
+<option value="chapter-36">36. Dependencies, compatibility and technical decisions</option>
+<option value="chapter-37">37. Git, implementation and collaboration</option>
+<option value="chapter-38">38. Application and edge cases</option></select>
+  </div>
+</div>
+<div class="layout wrap">
+  <aside>
+    <h2>Chapters</h2>
+    <nav aria-label="Chapters"><a href="#chapter-1"><span>01</span>Code flow and conditions</a>
+<a href="#chapter-2"><span>02</span>Computed properties on domain models</a>
+<a href="#chapter-3"><span>03</span>Mutability and assignments</a>
+<a href="#chapter-4"><span>04</span>The database boundary</a>
+<a href="#chapter-5"><span>05</span>Methods and responsibilities</a>
+<a href="#chapter-6"><span>06</span>Naming</a>
+<a href="#chapter-7"><span>07</span>Variables, types and intermediate results</a>
+<a href="#chapter-8"><span>08</span>Conditions and control flow</a>
+<a href="#chapter-9"><span>09</span>LINQ, iteration and collections</a>
+<a href="#chapter-10"><span>10</span>Domain models and business rules</a>
+<a href="#chapter-11"><span>11</span>Records, value objects and API contracts</a>
+<a href="#chapter-12"><span>12</span>Interfaces, dependencies and registration</a>
+<a href="#chapter-13"><span>13</span>Duplication, reuse and generic code</a>
+<a href="#chapter-14"><span>14</span>Error handling and validation</a>
+<a href="#chapter-15"><span>15</span>Null handling and compiler warnings</a>
+<a href="#chapter-16"><span>16</span>Asynchronous work, parallelism and cancellation</a>
+<a href="#chapter-17"><span>17</span>Entity Framework Core and database access</a>
+<a href="#chapter-18"><span>18</span>Architecture, layers and project structure</a>
+<a href="#chapter-19"><span>19</span>Design patterns</a>
+<a href="#chapter-20"><span>20</span>API design and contracts</a>
+<a href="#chapter-21"><span>21</span>Blazor and Razor components</a>
+<a href="#chapter-22"><span>22</span>Blazor forms, validation and saving</a>
+<a href="#chapter-23"><span>23</span>Razor markup, CSS and reusable components</a>
+<a href="#chapter-24"><span>24</span>Test strategy and scope</a>
+<a href="#chapter-25"><span>25</span>Test structure, naming and readability</a>
+<a href="#chapter-26"><span>26</span>Test doubles, test data and parameterized tests</a>
+<a href="#chapter-27"><span>27</span>Integration and database tests</a>
+<a href="#chapter-28"><span>28</span>API tests and external integrations</a>
+<a href="#chapter-29"><span>29</span>Blazor tests and UI verification</a>
+<a href="#chapter-30"><span>30</span>Regression tests, verification and agent authority</a>
+<a href="#chapter-31"><span>31</span>Comments and documentation in code</a>
+<a href="#chapter-32"><span>32</span>Code formatting</a>
+<a href="#chapter-33"><span>33</span>Class structure, namespaces and files</a>
+<a href="#chapter-34"><span>34</span>Type checks, return values and helper methods in C#</a>
+<a href="#chapter-35"><span>35</span>Working in existing codebases</a>
+<a href="#chapter-36"><span>36</span>Dependencies, compatibility and technical decisions</a>
+<a href="#chapter-37"><span>37</span>Git, implementation and collaboration</a>
+<a href="#chapter-38"><span>38</span>Application and edge cases</a></nav>
+  </aside>
+  <main>
+    <p id="results" role="status" hidden></p>
+    <details class="formal" id="conformance">
+      <summary>Scope, conformance and requirement levels</summary>
+      <p>A conformance assessment identifies the version, project and change under review. Authors and reviewers MUST apply clauses relevant to that scope. Framework-specific clauses apply only where that framework is used. Explicit project requirements take precedence under ARB-01. Reviewers SHOULD report local exceptions with the affected ID, rationale and impact. A local exception does not amend the standard.</p>
+<p>The key words <strong>MUST</strong>, <strong>MUST NOT</strong>, <strong>SHOULD</strong>, <strong>SHOULD NOT</strong> and <strong>MAY</strong> are interpreted as described in BCP 14 (<a href="https://www.rfc-editor.org/rfc/rfc2119">RFC 2119</a> and <a href="https://www.rfc-editor.org/rfc/rfc8174">RFC 8174</a>) only when they appear in all capitals.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Effect on conformance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MUST / MUST NOT</td>
+<td>A requirement or prohibition. An unapproved departure fails the applicable clause.</td>
+</tr>
+<tr class="even">
+<td>SHOULD / SHOULD NOT</td>
+<td>A recommendation. Departure requires a valid reason and an understanding of the consequences.</td>
+</tr>
+<tr class="odd">
+<td>MAY</td>
+<td>A permitted option.</td>
+</tr>
+</tbody>
+</table>
+<p>Sections 1–37 contain the requirements. Section 38 and the examples in the guide are informative. The <a href="https://github.com/East-Garden/ReadableCodeStandard/blob/main/sv/Standard.md">Swedish source</a> resolves ambiguity. Tool coverage and scores do not establish conformance.</p>
+
+    </details>
+    <section id="chapter-1"><h2><small>Chapter 01</small>Code flow and conditions</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="KF-01" href="#KF-01">KF-01</a>
+<a id="KF-02" href="#KF-02">KF-02</a>
+</div><h3>Name what needs an explanation</h3><div class="guide"><p>Write simple conditions where you use them. Name just the parts whose meaning needs explanation. For example, <code>meetsCancellationDeadline</code> explains a comparison with a time limit. A variable repeating <code>!booking.IsLocked</code> would add little.</p>
+</div><div class="formal">
+<p><b>KF-01</b> Simple conditions <strong>SHOULD</strong> appear at the point of use.</p>
+
+<p><b>KF-02</b> Authors <strong>SHOULD</strong> name only the parts of a condition that need explanation.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="KF-03" href="#KF-03">KF-03</a>
+<a id="KF-11" href="#KF-11">KF-11</a>
+</div><h3>Keep the flow coherent</h3><div class="guide"><p>Avoid private methods for individual conditions unless they express a central domain concept. Extract details that obscure control flow, make a long method hard to read or serve a clear shared need. Length alone is insufficient reason. Avoid helpers that take functions as arguments. Prefer LINQ method syntax and split long chains into named steps when that improves readability.</p>
+</div><div class="formal">
+<p><b>KF-03</b> Authors <strong>SHOULD</strong> keep a decision in its flow. They <strong>MAY</strong> extract a central domain concept, shared operation or distracting detail. Length alone <strong>SHOULD NOT</strong> determine extraction.</p>
+
+<p><b>KF-11</b> Authors <strong>SHOULD</strong> avoid helpers that accept functions and <strong>SHOULD</strong> prefer LINQ method syntax with named steps where needed.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="KF-04" href="#KF-04">KF-04</a>
+<a id="KF-05" href="#KF-05">KF-05</a>
+<a id="KF-06" href="#KF-06">KF-06</a>
+</div><h3>Distinguish repeated expressions from repeated decisions</h3><div class="guide"><p>Allow simple expressions to recur in decisions that can evolve independently. When callers must make the same business decision, define the rule once, however simple it is. Place it on the domain object if that object owns all the information the rule needs.</p>
+</div><div class="formal">
+<p><b>KF-04</b> Independent decisions <strong>MAY</strong> repeat a simple expression when their rules can change independently.</p>
+
+<p><b>KF-05</b> Callers that make the same business decision <strong>MUST</strong> share one definition, regardless of its size.</p>
+
+<p><b>KF-06</b> A domain object <strong>SHOULD</strong> own a shared rule when it holds all the required information.</p>
+
+</div></article>
+</section>
+<section id="chapter-2"><h2><small>Chapter 02</small>Computed properties on domain models</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="KF-07" href="#KF-07">KF-07</a>
+<a id="KF-08" href="#KF-08">KF-08</a>
+</div><h3>Expose state through a property</h3><div class="guide"><p>Prefer a computed read-only property for an inexpensive, side-effect-free rule based solely on current object state. Keep short expressions on one line. For longer ones, break after <code>=&gt;</code> and put each condition on its own line.</p>
+<pre class="csharp"><code>public bool HasOutstandingPayment =&gt; PaidAmount &lt; TotalAmount;
+
+public bool CanBeCancelled =&gt;
+    Status == BookingStatus.Confirmed &amp;&amp;
+    !IsLocked &amp;&amp;
+    !HasOutstandingPayment;</code></pre>
+</div><div class="formal">
+<p><b>KF-07</b> An inexpensive, pure decision based only on current object state <strong>SHOULD</strong> be a computed read-only property. Getters <strong>MUST NOT</strong> perform expensive work or external calls.</p>
+
+<p><b>KF-08</b> Short expression bodies <strong>SHOULD</strong> fit on one line. Longer ones <strong>SHOULD</strong> break after <code>=&gt;</code> with one condition per line.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="KF-09" href="#KF-09">KF-09</a>
+<a id="KF-10" href="#KF-10">KF-10</a>
+</div><h3>Choose between a method and a separate rule</h3><div class="guide"><p>Use a method if the calculation needs local variables or parameters. Pass the time explicitly for a time-dependent decision. Give a subcondition its own property when it has independent business meaning, as <code>HasOutstandingPayment</code> does above. Avoid properties that merely shorten expressions. Keep external calls and expensive work out of getters.</p>
+</div><div class="formal">
+<p><b>KF-09</b> Calculations requiring parameters or local variables <strong>SHOULD</strong> use a method. Time-dependent decisions <strong>MUST</strong> receive time explicitly.</p>
+
+<p><b>KF-10</b> A subcondition <strong>SHOULD</strong> have its own property only when it has independent business meaning.</p>
+
+</div></article>
+</section>
+<section id="chapter-3"><h2><small>Chapter 03</small>Mutability and assignments</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="KF-12" href="#KF-12">KF-12</a>
+</div><h3>Prefer immutable objects</h3><div class="guide"><p>Keep as much state immutable as possible. For an ordinary update, use <code>with</code> to create a revised immutable domain model and pass it to the repository. Database entities may have public setters.</p>
+</div><div class="formal">
+<p>Domain state <strong>SHOULD</strong> be immutable. Ordinary updates <strong>SHOULD</strong> use <code>with</code> and pass the revised model to the repository. Persistence entities <strong>MAY</strong> have public setters.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="KF-13" href="#KF-13">KF-13</a>
+</div><h3>Make assignments predictable</h3><div class="guide"><p>A setter should assign only its intended value. It must leave unrelated fields untouched and trigger no other operations. Avoid methods that simply assign a field. Assign directly to mutable database entities inside the repository. Never expose those instances to application code.</p>
+</div><div class="formal">
+<p>Setters <strong>MUST</strong> change only the intended value and <strong>MUST NOT</strong> trigger other operations. Repositories <strong>SHOULD</strong> assign entity fields directly and <strong>MUST NOT</strong> expose mutable entities to application code.</p>
+
+</div></article>
+</section>
+<section id="chapter-4"><h2><small>Chapter 04</small>The database boundary</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="DB-01" href="#DB-01">DB-01</a>
+</div><h3>Always separate domain models from persistence entities</h3><div class="guide"><p>Use distinct types even when the fields match. Database entities belong on the repository side. Keep them free of business logic and computed properties, including combined names, simple calculations and named status checks. The repository maps between storage and domain types.</p>
+</div><div class="formal">
+<p>Domain models and persistence entities <strong>MUST</strong> be distinct types even if their fields match. Entities <strong>MUST</strong> contain neither business logic nor computed properties. Repositories <strong>MUST</strong> map between the types.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DB-02" href="#DB-02">DB-02</a>
+</div><h3>Encapsulate EF entirely behind repositories</h3><div class="guide"><p>Keep Entity Framework (EF), tracked entities, mapping and persistence inside the repository boundary. Design contracts so the application can work without knowing the storage technology. Replacing EF with Dapper, for example, should be possible behind the same boundary.</p>
+</div><div class="formal">
+<p>Repositories <strong>MUST</strong> encapsulate Entity Framework (EF), tracking, mapping and persistence. Application contracts <strong>MUST</strong> be independent of the storage technology.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DB-03" href="#DB-03">DB-03</a>
+</div><h3>Define the scope of each unit of work</h3><div class="guide"><p>Centralize responsibility for saving. Make it clear which changes belong together and will be persisted together. Scattered save calls and widely accessible tracked entities risk saving an unrelated edit later. Use code structure to restrict possible changes even for readers unfamiliar with local conventions.</p>
+</div><div class="formal">
+<p>Each unit of work <strong>MUST</strong> have a clear owner, write scope and commit point.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DB-04" href="#DB-04">DB-04</a>
+</div><h3>Combine common and model-specific repository methods</h3><div class="guide"><p>Give the repository operations for the domain model it serves. Use ordinary reads and updates where appropriate. Add specialized operations for concrete needs.</p>
+<pre class="csharp"><code>var updatedBooking = booking with { TotalAmount = newTotalAmount };
+
+await _bookingRepository.UpdateBookingAsync(updatedBooking, cancellationToken);</code></pre>
+</div><div class="formal">
+<p>Repositories <strong>SHOULD</strong> offer operations specific to the model. They <strong>MAY</strong> add specialized operations for concrete use cases.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DB-05" href="#DB-05">DB-05</a>
+</div><h3>Have each repository write method complete its unit of work</h3><div class="guide"><p>Normally, each write method completes one unit of work. Success means the changes have been saved. Keep <code>SaveChangesAsync</code> and similar storage details out of the application layer. When changes must succeed or fail together, prefer one dedicated operation, such as confirming a booking and creating its invoice in the same transaction. Introduce general transaction coordination only when recurring needs justify the complexity.</p>
+</div><div class="formal">
+<p>Each write <strong>SHOULD</strong> complete one unit of work. Success <strong>MUST</strong> mean the changes were saved. Atomic changes <strong>SHOULD</strong> use one dedicated operation. General coordination <strong>SHOULD</strong> require a recurring need.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DB-06" href="#DB-06">DB-06</a>
+</div><h3>Update the entire model by default</h3><div class="guide"><p>Accept the revised domain model and write all its updatable fields. In DB-04, the caller changes one value but the repository receives the whole model. It need not compare versions to select fields. Make the write scope clear in method names and parameter types. Avoid accepting changes the method deliberately ignores. Exclude independently edited children as described in DOM-02 and EF-08.</p>
+</div><div class="formal">
+<p>By default a write <strong>MUST</strong> persist every updatable field of the supplied base model. The contract <strong>MUST</strong> identify narrower scopes and <strong>MUST NOT</strong> silently discard accepted changes. Independently edited children are excluded.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DB-07" href="#DB-07">DB-07</a>
+</div><h3>Use last-write-wins by default</h3><div class="guide"><p>Introduce version checks or editing locks only for a concrete requirement. Two users starting with the same version can overwrite each other's changes even if they edit different fields. Change history, where available, can help detect overwrites after the fact. Discuss concurrency control when needed. Locking on open is one possible approach. FORM-10 addresses repeated submissions and BLZ-11 addresses stale responses. Neither prevents concurrent edits by different users.</p>
+</div><div class="formal">
+<p>Concurrent writes <strong>SHOULD</strong> use last-write-wins unless a concrete requirement justifies version checks or locks. Authors <strong>SHOULD</strong> discuss overwrite risk before choosing a concurrency policy.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DB-08" href="#DB-08">DB-08</a>
+</div><h3>Use Get and Find to indicate what happens when an object is missing</h3><div class="guide"><p>Implement only the lookup contracts needed. For any key, <code>Get</code> requires a match and throws an exception if the object is missing. <code>Find</code> returns a nullable result and the caller handles <code>null</code> explicitly. A technical failure must remain distinguishable from a missing result.</p>
+</div><div class="formal">
+<p><code>Get</code> <strong>MUST</strong> throw on absence. <code>Find</code> <strong>MUST</strong> return a nullable result and callers <strong>MUST</strong> handle absence explicitly. Both operations <strong>MUST</strong> distinguish a technical failure from absence.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DB-09" href="#DB-09">DB-09</a>
+</div><h3>Name repository methods to describe their purpose</h3><div class="guide"><p>Identify the object and operation, as in <code>SearchBookingsAsync</code>. Include the key even for ID lookups. <code>GetBookingByIdAsync</code> and <code>GetBookingByReferenceNumberAsync</code> make the distinction visible at the call site. Avoid relying on overloads alone.</p>
+</div><div class="formal">
+<p>Repository names <strong>SHOULD</strong> identify the operation, object and lookup key, including ID. Overloads alone <strong>SHOULD NOT</strong> distinguish keys.</p>
+
+</div></article>
+</section>
+<section id="chapter-5"><h2><small>Chapter 05</small>Methods and responsibilities</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="MET-01" href="#MET-01">MET-01</a>
+</div><h3>Use control flow to decide what belongs together</h3><div class="guide"><p>Keep the decisions and main steps visible. A private method can hide a distracting detail even with one caller. For instance, keep the subject, message and recipient visible when sending a confirmation and extract line formatting. If the class grows large or handles several message types, group related formatters in a separate static class.</p>
+</div><div class="formal">
+<p>Methods <strong>SHOULD</strong> expose the main decisions and steps. Authors <strong>MAY</strong> extract distracting details even when there is only one caller.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="MET-02" href="#MET-02">MET-02</a>
+</div><h3>Choose arguments based on what the method needs from each object</h3><div class="guide"><p>Pass the whole object when the method needs several of its values. Pass a single value directly when appropriate. Combine these choices freely, as in <code>CreateConfirmationMessage(booking, customer.FirstName)</code>. Decide separately whether the individual value needs a domain type.</p>
+</div><div class="formal">
+<p>A method <strong>SHOULD</strong> receive the object when it needs several values and the specific value when it needs only one. Each argument <strong>MAY</strong> follow a different choice.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="MET-03" href="#MET-03">MET-03</a>
+</div><h3>Mark private methods static when possible</h3><div class="guide"><p>Use <code>private static</code> when no instance member is needed. A method using an injected repository stored in an instance field remains an instance method.</p>
+</div><div class="formal">
+<p>A private method that uses no instance member <strong>SHOULD</strong> be static.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="MET-04" href="#MET-04">MET-04</a>
+</div><h3>Make control flow explicit and name intermediate results</h3><div class="guide"><p>Prefer an explicit <code>if</code> for an absent <code>Find</code> result. Use a successful <code>Get</code> result directly. Give the result of a method call a descriptive name before passing it to another method or a constructor. Each business step must be understandable on its own, including awaited calls. A self-explanatory property may be passed directly. Receiver chaining alone is outside this rule.</p>
+<pre class="csharp"><code>var customer = LoadCustomer(id);
+var invoice = CreateInvoice(customer);
+
+await SendInvoiceAsync(invoice, cancellationToken);</code></pre>
+<p>Both <code>CreateInvoice(LoadCustomer(id))</code> and <code>SendInvoiceAsync(await CreateInvoiceAsync(id), token)</code> hide a step. Four exceptions apply.</p>
+<ol type="1">
+<li>Simple technical factories whose names explain the value and unit, such as <code>TimeSpan.FromSeconds(10)</code> and <code>DateOnly.FromDateTime(DateTime.Today)</code>.</li>
+<li>Verified standard conversions, such as parameterless <code>ToString()</code> on an integer. Parsing and custom mapping do not qualify.</li>
+<li>Simple test observations directly in assertions, such as <code>Assert.Equal(id, Assert.Single(results))</code>, <code>Assert.Empty(Fake.GetCalls(repository))</code> and <code>Assert.NotNull(Assert.IsType&lt;Customer&gt;(result))</code>. Call the method under test separately before asserting its result.</li>
+<li>Verified framework expressions such as <code>A.CallTo(() =&gt; repo.Save(A&lt;int&gt;.That.Matches(x =&gt; x == id)))</code>. Apply the framework's contract. This gives no general exemption to lambdas or expression trees.</li>
+</ol>
+<p>For exceptions 1–3 the inner call must have no identifiable side effects or business logic and contain no further calls, awaits, conditional expressions or assignments. Verify the type, overload and contract. Review uncertain cases. Tests and external libraries have no general exemption.</p>
+</div><div class="formal">
+<p>Authors <strong>SHOULD</strong> handle an absent <code>Find</code> result with an explicit branch and use a successful <code>Get</code> result directly. Authors <strong>MUST</strong> name call results before passing them to a method or constructor, including awaited results. Direct property access and receiver chaining are outside this restriction. The following exceptions apply.</p>
+<ol type="1">
+<li>Simple technical factories <strong>MAY</strong> be inline when the name makes the value and unit clear.</li>
+<li>Verified standard conversions <strong>MAY</strong> be inline. Parsing and custom mapping do not qualify.</li>
+<li>Simple test observations <strong>MAY</strong> appear inside assertions. Tests <strong>MUST</strong> invoke the subject separately.</li>
+<li>Verified framework expressions <strong>MAY</strong> follow the framework contract. Lambdas and expression trees have no blanket exemption.</li>
+</ol>
+<p>For cases 1–3, the inner call <strong>MUST</strong> be free of business logic and identifiable side effects. It <strong>MUST NOT</strong> contain another call, await, conditional expression or assignment. Reviewers <strong>MUST</strong> verify the type, overload and contract and examine uncertain cases individually.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="MET-05" href="#MET-05">MET-05</a>
+</div><h3>Group parameters by meaning</h3><div class="guide"><p>Use positional arguments for a few clear values. Name ambiguous arguments under CS-09. Group related values in their own object. Always give pagination a separate object, even with one filter. At four or five parameters, review the method's responsibility and possible groupings. There is no fixed maximum. Avoid artificial groupings just to reduce the count.</p>
+</div><div class="formal">
+<p>Authors <strong>SHOULD</strong> group related arguments by meaning and review responsibility at four or five parameters. Pagination <strong>MUST</strong> have its own object. There is no fixed parameter limit.</p>
+
+</div></article>
+</section>
+<section id="chapter-6"><h2><small>Chapter 06</small>Naming</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="NAM-01" href="#NAM-01">NAM-01</a>
+</div><h3>Follow the language of the codebase</h3><div class="guide"><p>Follow the project's established language. In a new project with Swedish business terminology, use Swedish domain terms and English technical terms. Preserve the letters <code>å</code>, <code>ä</code> and <code>ö</code> in Swedish identifiers. English domain examples here illustrate projects using English names.</p>
+</div><div class="formal">
+<p>Identifiers <strong>MUST</strong> follow the established project language. New Swedish business systems <strong>SHOULD</strong> use Swedish domain terms and English technical terms. Authors <strong>MUST</strong> preserve <code>å</code>, <code>ä</code> and <code>ö</code>.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="NAM-02" href="#NAM-02">NAM-02</a>
+</div><h3>Clarify names when several objects need to be distinguished</h3><div class="guide"><p>Start with a short, clear name such as <code>booking</code>. If a second version appears, call it <code>updatedBooking</code>. Avoid routine qualifiers such as <code>existing</code> when the name is already unambiguous.</p>
+</div><div class="formal">
+<p>Names <strong>SHOULD</strong> be short and unambiguous. Authors <strong>SHOULD</strong> qualify a name when distinguishing versions or roles.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="NAM-03" href="#NAM-03">NAM-03</a>
+</div><h3>Use abbreviations selectively</h3><div class="guide"><p>In your own identifiers, <code>config</code>, <code>args</code>, <code>min</code>, <code>max</code>, <code>temp</code> and <code>dto</code> are acceptable. Spell out <code>cancellationToken</code>, <code>database</code>, <code>context</code>, <code>repository</code> and <code>exception</code>.</p>
+</div><div class="formal">
+<p>Authors <strong>MAY</strong> use <code>config</code>, <code>args</code>, <code>min</code>, <code>max</code>, <code>temp</code> and <code>dto</code>. They <strong>SHOULD</strong> spell out <code>cancellationToken</code>, <code>database</code>, <code>context</code>, <code>repository</code> and <code>exception</code>.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="NAM-04" href="#NAM-04">NAM-04</a>
+</div><h3>Match lambda parameter names to expression complexity</h3><div class="guide"><p>The object's initial can suffice in a simple LINQ expression. Use full names in complex expressions, especially when several objects appear at different nesting levels.</p>
+</div><div class="formal">
+<p>Simple lambdas <strong>MAY</strong> use the object's initial. Complex or nested lambdas <strong>SHOULD</strong> use full names.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="NAM-05" href="#NAM-05">NAM-05</a>
+</div><h3>Combine English prefixes with Swedish domain terms</h3><div class="guide"><p>In Swedish domain code, prefix Boolean properties with English words such as <code>Is</code> and <code>Can</code>. Keep the Swedish business term after the prefix.</p>
+</div><div class="formal">
+<p>In Swedish domain code, Boolean properties <strong>SHOULD</strong> combine an English prefix such as <code>Is</code> or <code>Can</code> with the Swedish term.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="NAM-06" href="#NAM-06">NAM-06</a>
+</div><h3>Choose verbs that reflect the operation</h3><div class="guide"><p>In the same context, use English verbs such as <code>Get</code>, <code>Create</code> and <code>Update</code> for technical operations. Use Swedish verbs for business actions. Both can occur in the same flow.</p>
+</div><div class="formal">
+<p>In that context, technical operations <strong>SHOULD</strong> use English verbs and business actions <strong>SHOULD</strong> use Swedish verbs.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="NAM-07" href="#NAM-07">NAM-07</a>
+</div><h3>Choose constructors and fields to suit the class</h3><div class="guide"><p>For a few injected dependencies, a primary constructor with direct parameter access is fine. For many dependencies, prefer an ordinary constructor and explicit private <code>readonly</code> fields. Use <code>_camelCase</code> for private fields. Mutable internal state always needs an explicit underscored field, including in classes with primary constructors.</p>
+</div><div class="formal">
+<p>A few dependencies <strong>MAY</strong> use primary constructor parameters directly. Many dependencies <strong>SHOULD</strong> use an ordinary constructor and explicit private <code>readonly</code> fields. Private fields <strong>MUST</strong> use <code>_camelCase</code>. Mutable internal state <strong>MUST</strong> have explicit fields.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="NAM-08" href="#NAM-08">NAM-08</a>
+</div><h3>Treat abbreviations as words in compound names</h3><div class="guide"><p>Use forms such as <code>Id</code>, <code>BookingId</code>, <code>ApiUrl</code> and <code>PdfUrl</code>. Local examples include <code>bookingId</code> and <code>pdfUrl</code>.</p>
+</div><div class="formal">
+<p>Compound names <strong>SHOULD</strong> treat abbreviations as words, as in <code>BookingId</code> and <code>pdfUrl</code>.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="NAM-09" href="#NAM-09">NAM-09</a>
+</div><h3>Use plural names and distinguish a collection from an individual item</h3><div class="guide"><p>Use plural names for collections. In Swedish code, add the suffix <code>Lista</code> to the collection when an individual item appears in the same context. This also distinguishes words with identical singular and plural forms.</p>
+</div><div class="formal">
+<p>Collections <strong>SHOULD</strong> have plural names. When an item and collection share a Swedish context, the collection <strong>SHOULD</strong> carry the suffix <code>Lista</code>.</p>
+
+</div></article>
+</section>
+<section id="chapter-7"><h2><small>Chapter 07</small>Variables, types and intermediate results</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="VAR-01" href="#VAR-01">VAR-01</a>
+</div><h3>Use var for local variables</h3><div class="guide"><p>Use <code>var</code> wherever the compiler can infer the type, including primitives and method results. When creating an instance, put the type after <code>new</code>.</p>
+</div><div class="formal">
+<p>Locals <strong>MUST</strong> use <code>var</code> wherever the type can be inferred. Object creation in that context <strong>MUST</strong> name the type after <code>new</code>.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="VAR-02" href="#VAR-02">VAR-02</a>
+</div><h3>Choose collection syntax based on the declared type</h3><div class="guide"><p>For a local, write <code>var bookings = new List&lt;Booking&gt;()</code>. When the type is already declared, use a collection expression, as in <code>public IReadOnlyList&lt;Booking&gt; Bookings { get; init; } = []</code>.</p>
+</div><div class="formal">
+<p>Local collections <strong>SHOULD</strong> use <code>var</code> with explicit construction. Where the type is already declared, authors <strong>SHOULD</strong> use collection expressions.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="VAR-03" href="#VAR-03">VAR-03</a>
+</div><h3>Return simple expressions directly</h3><div class="guide"><p>Return an expression directly when the processing is easy to follow, including simple filtering and sorting. Divide complex expressions into named steps that explain the selections and calculations.</p>
+</div><div class="formal">
+<p>Methods <strong>SHOULD</strong> return simple expressions directly and split complex ones into named steps.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="VAR-04" href="#VAR-04">VAR-04</a>
+</div><h3>Place constants in the appropriate context</h3><div class="guide"><p>Consider what the value represents. When a constant is warranted, prefer a private class-level constant. A cohesive group of related constants may belong in a separate static class.</p>
+</div><div class="formal">
+<p>Constants <strong>SHOULD</strong> be private to the class. A cohesive group <strong>MAY</strong> occupy a dedicated static class.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="VAR-05" href="#VAR-05">VAR-05</a>
+</div><h3>Keep self-explanatory comparisons in the condition</h3><div class="guide"><p>Leave a clear one-off comparison inline even when it represents a business concept.</p>
+</div><div class="formal">
+<p>A clear, single-use comparison <strong>SHOULD</strong> remain inline even if it represents a business concept.</p>
+
+</div></article>
+</section>
+<section id="chapter-8"><h2><small>Chapter 08</small>Conditions and control flow</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="FL-01" href="#FL-01">FL-01</a>
+</div><h3>Exit early when a prerequisite is missing</h3><div class="guide"><p>Combine simple conditions that lead to the same early return. Check conditions separately if they are hard to follow together or require different handling.</p>
+</div><div class="formal">
+<p>Missing prerequisites <strong>SHOULD</strong> cause early exits. Simple guards with identical outcomes <strong>MAY</strong> be combined. Distinct responses <strong>MUST</strong> remain separate.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FL-02" href="#FL-02">FL-02</a>
+</div><h3>Always use braces</h3><div class="guide"><p>Enclose branches and loop bodies in braces, including a single <code>return</code>, <code>throw</code>, <code>break</code> or <code>continue</code>.</p>
+</div><div class="formal">
+<p>Branches and loops <strong>MUST</strong> enclose their bodies in braces, even for one statement.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FL-03" href="#FL-03">FL-03</a>
+</div><h3>Use the conditional operator for simple choices</h3><div class="guide"><p>Use <code>?:</code> for simple expressions, especially when choosing between value types. Keep short expressions on one line and put longer alternatives on separate lines. For complex choices, use an early return in an <code>if</code> and continue without an <code>else</code>. Avoid nested conditional operators. A private method with early returns can clarify priority when several conditions determine a value.</p>
+</div><div class="formal">
+<p>Simple choices <strong>SHOULD</strong> use <code>?:</code>, with longer alternatives on separate lines. Complex choices <strong>SHOULD</strong> use early returns without redundant <code>else</code> branches. Authors <strong>SHOULD NOT</strong> nest conditional operators.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FL-04" href="#FL-04">FL-04</a>
+</div><h3>Prefer switch expressions when one key determines the result</h3><div class="guide"><p>Use a <code>switch</code> expression when comparing one value with multiple alternatives that each yield a result.</p>
+</div><div class="formal">
+<p>A single key with several result alternatives <strong>SHOULD</strong> use a switch expression.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FL-05" href="#FL-05">FL-05</a>
+</div><h3>Match comparison syntax to the condition</h3><div class="guide"><p>Prefer <code>status is Status.New or Status.Active</code> for alternative values and <code>count &gt;= 1 &amp;&amp; count &lt;= 100</code> for ranges. Use ordinary Boolean operators to test multiple properties. Check <code>booking != null</code> first when the object might be missing.</p>
+</div><div class="formal">
+<p>Alternative values <strong>SHOULD</strong> use <code>is</code> with <code>or</code>. Ranges and multiple properties <strong>SHOULD</strong> use Boolean operators. A possibly absent object <strong>MUST</strong> be checked before dereferencing.</p>
+
+</div></article>
+</section>
+<section id="chapter-9"><h2><small>Chapter 09</small>LINQ, iteration and collections</h2>
+<div class="guide"><p>Use LINQ method syntax. These examples assume in-memory collections.</p>
+</div>
+<article><div class="ids">
+<a id="LINQ-01" href="#LINQ-01">LINQ-01</a>
+</div><h3>Group conditions by meaning</h3><div class="guide"><p>Use separate <code>Where</code> calls for independent filters. Keep related conditions together, such as the lower and upper bounds of the same date range.</p>
+</div><div class="formal">
+<p>In-memory queries <strong>SHOULD</strong> use method syntax, separate independent filters into distinct <code>Where</code> calls and keep related bounds together.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="LINQ-02" href="#LINQ-02">LINQ-02</a>
+</div><h3>Split the chain when the task changes</h3><div class="guide"><p>Name the initial selection. Keep related projection, deduplication and sorting in one chain. If the intermediate result feeds only the next step, materializing the final result is sufficient.</p>
+<pre class="csharp"><code>var confirmedBookings = bookings.Where(b =&gt; b.Status == BookingStatus.Confirmed);
+
+var customers = confirmedBookings
+    .Select(b =&gt; b.Customer)
+    .OfType&lt;Customer&gt;()
+    .DistinctBy(c =&gt; c.Id)
+    .OrderBy(c =&gt; c.LastName)
+    .ThenBy(c =&gt; c.FirstName)
+    .ToList();</code></pre>
+</div><div class="formal">
+<p>Authors <strong>SHOULD</strong> name a selection when the task changes and keep related transformations together. A single-use chain <strong>MAY</strong> defer materialization to the end.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="LINQ-03" href="#LINQ-03">LINQ-03</a>
+</div><h3>Choose between foreach and a separate method</h3><div class="guide"><p>For transformations with several statements, choose a clear <code>foreach</code> or a short <code>Select</code> calling a private method. Consider the complexity of the caller. Extract calculations that obscure its flow. Avoid long multi-statement lambdas in <code>Select</code>.</p>
+</div><div class="formal">
+<p>Multi-statement transformations <strong>SHOULD</strong> use <code>foreach</code> or a short <code>Select</code> calling a method. Authors <strong>SHOULD</strong> avoid long statement lambdas.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="LINQ-04" href="#LINQ-04">LINQ-04</a>
+</div><h3>Apply simple filters before a loop and perform lookups inside it</h3><div class="guide"><p>Filter directly available values in a named step before <code>foreach</code>. Perform filters requiring method calls or object lookups in the loop. Use <code>continue</code> to skip an item only when the use case permits it, including when a lookup fails.</p>
+</div><div class="formal">
+<p>Loops <strong>SHOULD</strong> start from a named selection filtered on available values. Calls and lookups <strong>SHOULD</strong> occur inside the loop. Skipping an item <strong>MUST</strong> be permitted by the use case.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="LINQ-05" href="#LINQ-05">LINQ-05</a>
+</div><h3>Place chained method calls on separate lines</h3><div class="guide"><p>A simple single call fits on one line. Put each method in a chain on its own line, including <code>ToList</code>.</p>
+</div><div class="formal">
+<p>A simple call <strong>MAY</strong> occupy one line. Chains <strong>MUST</strong> place each method on its own line, including materialization.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="LINQ-06" href="#LINQ-06">LINQ-06</a>
+</div><h3>Expose materialized repository lists as IReadOnlyList</h3><div class="guide"><p>Use <code>Task&lt;IReadOnlyList&lt;T&gt;&gt;</code> for asynchronous repository methods returning materialized lists. A local <code>List&lt;T&gt;</code> may be used to build the result.</p>
+</div><div class="formal">
+<p>Asynchronous repositories <strong>MUST</strong> expose materialized lists as <code>Task&lt;IReadOnlyList&lt;T&gt;&gt;</code>. They <strong>MAY</strong> build results in a local <code>List&lt;T&gt;</code>.</p>
+
+</div></article>
+</section>
+<section id="chapter-10"><h2><small>Chapter 10</small>Domain models and business rules</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="DOM-01" href="#DOM-01">DOM-01</a>
+</div><h3>Group rules and actions for the same task</h3><div class="guide"><p>A rule based solely on an object's state can live on that object. When several objects are involved and assessment and execution form one responsibility, prefer an injected service. For example, an assignment service can reuse the same eligibility rule for previews and actual assignments. Comparing two objects alone does not justify a service.</p>
+</div><div class="formal">
+<p>An object <strong>MAY</strong> evaluate its own state. Assessment and execution across objects <strong>SHOULD</strong> share an injected service when they form one responsibility. Comparison alone does not require a service.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DOM-02" href="#DOM-02">DOM-02</a>
+</div><h3>Distinguish lifecycle from responsibility for updates</h3><div class="guide"><p>Model relationships according to the business domain. Database relationships alone cannot determine the design.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Relationship</th>
+<th>Starting point</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>An object with an independent lifecycle</td>
+<td>Use a typed ID. Fetch separately in the application layer when needed.</td>
+</tr>
+<tr class="even">
+<td>Closely related domain objects</td>
+<td>Consider including the related object directly in the model.</td>
+</tr>
+<tr class="odd">
+<td>A child edited independently</td>
+<td>Include it in a composite detail view. Use dedicated operations for changes.</td>
+</tr>
+<tr class="even">
+<td>A collection always replaced in full</td>
+<td>Include it in the update model and synchronize it on save.</td>
+</tr>
+</tbody>
+</table>
+<p>A note may depend on its parent throughout its life yet have its own create and update operations. Use a flat base model for the parent's fields and a composite read model for details. Keep relationship semantics independent of result size. If repeated lookups cause measurable problems, introduce a use-case-specific operation such as fetching several IDs in one call.</p>
+</div><div class="formal">
+<p>Relationships <strong>MUST</strong> reflect business semantics. Independent objects <strong>SHOULD</strong> use typed IDs. Closely related objects <strong>MAY</strong> be embedded. Independently edited children <strong>MUST</strong> use dedicated writes. Collections replaced as a unit <strong>SHOULD</strong> be synchronized in full.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DOM-03" href="#DOM-03">DOM-03</a>
+</div><h3>Centralize a recurring business operation in an application service</h3><div class="guide"><p>Give callers one operation for a recurring business action. The service loads the model, checks the domain rule, creates a new version with <code>with</code> and asks the repository to save it. This keeps callers from duplicating knowledge of which values change together. One failure type can suffice when callers handle all obstacles alike. Use specific exceptions when different responses are needed, as in FEL-01, FEL-05, TEST-01 and TEST-22.</p>
+</div><div class="formal">
+<p>Recurring business operations <strong>SHOULD</strong> have one application service operation that loads, validates, revises and saves the model. Distinct caller responses <strong>MUST</strong> have distinguishable failures.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DOM-04" href="#DOM-04">DOM-04</a>
+</div><h3>Let value objects enforce their own validity rules</h3><div class="guide"><p>Validate a value such as a reference number at construction. The domain model can then expose a typed <code>init</code> property and support <code>with</code>. Obtain actual format requirements from the domain. A nonblank check alone establishes no format. Evaluate cross-field rules such as status and completion date separately.</p>
+</div><div class="formal">
+<p>Value objects <strong>MUST</strong> validate their own domain constraints at construction. Cross-field constraints <strong>MUST</strong> be assessed separately.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DOM-05" href="#DOM-05">DOM-05</a>
+</div><h3>Use strongly typed identifiers</h3><div class="guide"><p>Use distinct ID types in domain models and method contracts so the compiler catches mix-ups. Compare IDs of the same kind. For example, compare the user's role ID with the assigned role ID. Map primitive database keys to typed domain IDs at the repository boundary.</p>
+</div><div class="formal">
+<p>Domain models and contracts between domain operations <strong>MUST</strong> distinguish ID types. Repositories <strong>MUST</strong> map primitive keys at the boundary. Comparisons <strong>MUST</strong> use IDs of the same kind.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DOM-06" href="#DOM-06">DOM-06</a>
+</div><h3>Assess the need for value objects by meaning, rules and risk of confusion</h3><div class="guide"><p>Start with a value object if the value has its own business meaning, requires validation, owns recurring formatting, normalization or calculations, or carries a significant risk of confusion with another value of the same primitive type. A local calculation need not have its own type. Ordinary numbers can represent percentages and amounts when appropriate. Check the domain for special rules.</p>
+</div><div class="formal">
+<p>Values with distinct meaning, rules, recurring behavior or significant confusion risk <strong>SHOULD</strong> have a value object. Local calculations and unconstrained amounts <strong>MAY</strong> use primitives.</p>
+
+</div></article>
+</section>
+<section id="chapter-11"><h2><small>Chapter 11</small>Records, value objects and API contracts</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="TYP-01" href="#TYP-01">TYP-01</a>
+</div><h3>Choose a model's form based on its size</h3><div class="guide"><p>Prefer positional records for small models with a few clear parameters. Use named <code>init</code> properties on larger records to make assignments clear at construction. There is no general preference for or against <code>sealed</code>.</p>
+</div><div class="formal">
+<p>Small models <strong>SHOULD</strong> use positional records. Larger models <strong>SHOULD</strong> use named <code>init</code> properties. Either <strong>MAY</strong> be sealed.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TYP-02" href="#TYP-02">TYP-02</a>
+</div><h3>Require callers to supply mandatory values</h3><div class="guide"><p>Mark mandatory properties <code>required</code>, including Boolean and enum properties, even if the caller chooses the default value. Optional relationships may be omitted. A collection allowed to start empty can use <code>= []</code>. Require explicit input with <code>required</code> when the caller must provide the collection.</p>
+</div><div class="formal">
+<p>Mandatory properties <strong>MUST</strong> be <code>required</code>, including Booleans, enums and collections requiring explicit input. Optional relationships <strong>MAY</strong> be omitted. Collections allowed to start empty <strong>MAY</strong> default to <code>[]</code>.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TYP-03" href="#TYP-03">TYP-03</a>
+</div><h3>Represent IDs without additional packages</h3><div class="guide"><p>Prefer a simple <code>sealed record</code> for IDs without special rules, such as <code>public sealed record BookingId(int Value)</code>. Construct it directly and read its property. For an ID with explicit rules, a <code>readonly record struct</code> with constructor validation is an option. Account for <code>default(BookingId)</code> bypassing a struct constructor and potentially yielding zero.</p>
+</div><div class="formal">
+<p>Simple IDs <strong>SHOULD</strong> use a sealed record with a constructor and value property. A validated ID <strong>MAY</strong> use a readonly record struct if the design accounts for <code>default</code> bypassing construction.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TYP-04" href="#TYP-04">TYP-04</a>
+</div><h3>Follow the project's choice of ValueOf</h3><div class="guide"><p>Be selective about new dependencies. If the project already uses ValueOf, follow its pattern with <code>From</code> for construction and <code>Value</code> for access. Otherwise use a constructor and property under TYP-03.</p>
+</div><div class="formal">
+<p>Projects using ValueOf <strong>SHOULD</strong> retain <code>From</code> and <code>Value</code>. Others <strong>SHOULD</strong> follow TYP-03 without introducing a package.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TYP-05" href="#TYP-05">TYP-05</a>
+</div><h3>Keep API contracts independent of the domain</h3><div class="guide"><p>The contract layer owns its DTOs and enums. Represent IDs and value objects with contract-specific types or primitives. Map explicitly at the boundary. Contracts must be usable without referencing the domain layer.</p>
+</div><div class="formal">
+<p>API contracts <strong>MUST</strong> own their DTOs and enums and remain independent of the domain. Boundaries <strong>MUST</strong> map IDs and value objects explicitly to contract types or primitives.</p>
+
+</div></article>
+</section>
+<section id="chapter-12"><h2><small>Chapter 12</small>Interfaces, dependencies and registration</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="DI-01" href="#DI-01">DI-01</a>
+</div><h3>Give each service an interface</h3><div class="guide"><p>Define an interface for each service you write, even with one implementation. Inject services through their interfaces. Place all method implementations in classes. Interfaces contain contracts only.</p>
+</div><div class="formal">
+<p>Each service <strong>MUST</strong> have an interface, even with one implementation. Consumers <strong>MUST</strong> inject the interface. Implementations <strong>MUST</strong> reside in classes.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DI-02" href="#DI-02">DI-02</a>
+</div><h3>Start with one cohesive repository interface</h3><div class="guide"><p>Keep reads and writes in one repository interface until a concrete need justifies a split, such as restricting several consumers to read-only operations through the methods they can call.</p>
+</div><div class="formal">
+<p>Repository reads and writes <strong>SHOULD</strong> share an interface until a concrete need justifies separation.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DI-03" href="#DI-03">DI-03</a>
+</div><h3>Place simple calculations where they belong</h3><div class="guide"><p>Put calculations closely tied to a value object on that object. A date range can compute the difference between its endpoints, giving zero days for equal dates. Place independent, stateless calculations without external dependencies in a static class. DI-01 does not require an interface for such a class.</p>
+</div><div class="formal">
+<p>Calculations intrinsic to a value <strong>SHOULD</strong> live on that value. Independent, stateless calculations without dependencies <strong>MAY</strong> use a static class without an interface.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DI-04" href="#DI-04">DI-04</a>
+</div><h3>Assess numerous dependencies by how the service uses them</h3><div class="guide"><p>Review which dependencies work together and which tasks they support. Keep the service intact for one coherent responsibility. Split by business area when groups of methods have distinct responsibilities. Group dependencies into a new service only when it performs a meaningful shared task. Give that service an interface under DI-01. Count alone cannot decide the split. See NAM-07 for explicit fields.</p>
+</div><div class="formal">
+<p>Authors <strong>SHOULD</strong> evaluate dependencies by shared responsibility. A split <strong>SHOULD</strong> reflect business tasks. A new service <strong>MUST</strong> perform a meaningful task beyond grouping dependencies.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DI-05" href="#DI-05">DI-05</a>
+</div><h3>Register dependencies by business module</h3><div class="guide"><p>Use named registration methods so startup code makes each module visible. Register services and their implementations explicitly within each module. Coordinate registrations across projects at a location permitted to reference them all.</p>
+</div><div class="formal">
+<p>Registration <strong>SHOULD</strong> use named business modules and explicit bindings. Coordination <strong>MUST</strong> occur where all participating projects can be referenced.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DI-06" href="#DI-06">DI-06</a>
+</div><h3>Place the interface in the layer that owns its contract</h3><div class="guide"><p>The layer defining a need owns its contract. The application defines its operations, persistence needs and application-specific integrations. The API client owns its own interface under API-11. Split contracts across projects when required to keep repository interfaces out of reach of presentation code.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Contract</th>
+<th>Interface project</th>
+<th>Implementation project</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Use case</td>
+<td><code>Application.Abstractions</code></td>
+<td><code>Application</code></td>
+</tr>
+<tr class="even">
+<td>Storage</td>
+<td><code>Application</code></td>
+<td><code>Persistence</code></td>
+</tr>
+<tr class="odd">
+<td>Application-specific email service</td>
+<td><code>Application</code></td>
+<td><code>Infrastructure</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>Persistence</code> and <code>Infrastructure</code> reference <code>Application</code> for the contracts they implement. Keep the reverse references out of <code>Application</code>. Keep search filters, pagination, EF and other application or technical dependencies out of the domain. Add an abstractions project when consumers need independent access or project boundaries require it. Standalone API contracts under TYP-05 serve a separate purpose.</p>
+</div><div class="formal">
+<p>The layer defining a need <strong>MUST</strong> own the contract. Application code <strong>MUST NOT</strong> reference persistence or infrastructure implementations. Domain code <strong>MUST</strong> exclude application filters, pagination and storage concerns. API-11 governs client contracts.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DI-07" href="#DI-07">DI-07</a>
+</div><h3>Use public interfaces and internal implementations</h3><div class="guide"><p>Declare service and repository interfaces <code>public</code> and concrete implementations <code>internal</code>. Each project registers its internal classes through a public registration method. Callers use the interfaces. The startup project can coordinate module registration while presentation remains separate under ARK-02. Registration names and lifetimes such as <code>AddScoped</code> are illustrative.</p>
+</div><div class="formal">
+<p>Service and repository interfaces <strong>MUST</strong> be public and implementations internal. Each implementation project <strong>SHOULD</strong> expose a public registration method.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DI-08" href="#DI-08">DI-08</a>
+</div><h3>Organize by business area and subdivide as needed</h3><div class="guide"><p>Start with one folder per business area. Add only the subfolders needed when the number of files makes navigation difficult.</p>
+</div><div class="formal">
+<p>Files <strong>SHOULD</strong> be grouped by business area with subfolders added as navigation requires.</p>
+
+</div></article>
+</section>
+<section id="chapter-13"><h2><small>Chapter 13</small>Duplication, reuse and generic code</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="DRY-01" href="#DRY-01">DRY-01</a>
+</div><h3>Keep distinct business flows separate when only their structure is similar</h3><div class="guide"><p>Keep closing and archiving separate even if both load, validate, copy and save an object. Accept substantial repetition if sharing obscures a flow. Line counts are irrelevant. Share identical decisions and operations under KF-04 through KF-06 and DOM-03.</p>
+</div><div class="formal">
+<p>Distinct business flows <strong>SHOULD</strong> remain separate even when their steps look alike. Identical decisions <strong>MUST</strong> follow KF-05.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DRY-02" href="#DRY-02">DRY-02</a>
+</div><h3>Let the caller combine independent operations</h3><div class="guide"><p>Callers that need a confirmation after closing should call both services explicitly. Avoid adding a flag to the closing operation. Decide whether cancellation still applies after saving (ASYNC-05).</p>
+</div><div class="formal">
+<p>Callers <strong>SHOULD</strong> compose independent operations explicitly instead of adding behavior flags. After a save, ASYNC-05 applies.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DRY-03" href="#DRY-03">DRY-03</a>
+</div><h3>Reuse a common result model when the shape is the same</h3><div class="guide"><p>Use a generic <code>SearchResult&lt;T&gt;</code> with items, total count and pagination for searches sharing those needs. Specialize for distinct needs. Follow LINQ-06 for a list alone.</p>
+</div><div class="formal">
+<p>Searches sharing items, count and pagination <strong>SHOULD</strong> use a common generic result type. Distinct requirements <strong>MAY</strong> use specialized results.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DRY-04" href="#DRY-04">DRY-04</a>
+</div><h3>Keep simple infrastructure code where it is used</h3><div class="guide"><p>Repeat context creation in repository methods so the lifetime stays visible. Avoid a base class solely to forward the call.</p>
+</div><div class="formal">
+<p>Simple infrastructure steps <strong>SHOULD</strong> remain visible at the point of use. Authors <strong>SHOULD NOT</strong> introduce a base class solely to forward a call.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DRY-05" href="#DRY-05">DRY-05</a>
+</div><h3>Place formatting with the owner of the format</h3><div class="guide"><p>Put an intrinsic representation on the value object. Keep view, print and export formats in presentation, optionally in a static formatter.</p>
+</div><div class="formal">
+<p>Values <strong>SHOULD</strong> own intrinsic representations. Presentation <strong>MUST</strong> own view, print and export formats and <strong>MAY</strong> use a static formatter.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DRY-06" href="#DRY-06">DRY-06</a>
+</div><h3>Separate technical concerns from the API operation</h3><div class="guide"><p>Show the HTTP call, response interpretation and returned DTO in each client method. Use handlers for independent headers or logging and decorators for operation outcomes. Avoid generic <code>SendAsync&lt;T&gt;</code> helpers or client base classes for these tasks. Check existing <code>IHttpClientFactory</code> logging. HTTP 200 may precede invalid JSON, and 404 may be a normal lookup result.</p>
+</div><div class="formal">
+<p>Client methods <strong>SHOULD</strong> expose the HTTP call, interpretation and result. Independent headers and logging <strong>SHOULD</strong> use handlers. Operation outcomes <strong>MAY</strong> use decorators. Logging <strong>SHOULD</strong> avoid duplicating framework logs.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DRY-07" href="#DRY-07">DRY-07</a>
+</div><h3>Prefer composition over implementation inheritance</h3><div class="guide"><p>Compose classes through explicit dependencies. Inherit for natural specializations or framework requirements such as <code>DelegatingHandler</code>. Shared lines alone rarely justify inheritance.</p>
+</div><div class="formal">
+<p>Classes <strong>SHOULD</strong> favor composition. Natural specialization or framework requirements <strong>MAY</strong> justify inheritance.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DRY-08" href="#DRY-08">DRY-08</a>
+</div><h3>Give helper classes a focused responsibility</h3><div class="guide"><p>Group related functions under a precise name such as <code>ReferenceNumberFormatter</code>. Avoid miscellaneous utilities.</p>
+</div><div class="formal">
+<p>Helpers <strong>SHOULD</strong> group related operations under a name describing one responsibility.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DRY-09" href="#DRY-09">DRY-09</a>
+</div><h3>Justify custom abstractions over framework classes</h3><div class="guide"><p>Use <code>HttpClient</code> directly. Introduce abstractions for concrete testing needs or business-facing integration contracts. Simulate <code>HttpMessageHandler</code> to test HTTP interpretation and replace the client interface to test callers. DI-01 applies to your own services.</p>
+</div><div class="formal">
+<p>Authors <strong>SHOULD</strong> use framework clients directly. A concrete test need or business integration boundary <strong>MAY</strong> justify an abstraction.</p>
+
+</div></article>
+</section>
+<section id="chapter-14"><h2><small>Chapter 14</small>Error handling and validation</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="FEL-01" href="#FEL-01">FEL-01</a>
+</div><h3>Let the exception type determine how to handle a failure</h3><div class="guide"><p>Reuse suitable exceptions. Give failures requiring distinct responses specific types named for the event. Never branch business logic on exception messages, codes, flags or details, even in catch filters. See FEL-07.</p>
+</div><div class="formal">
+<p>Business handling <strong>MUST</strong> depend on exception type. Failures needing different actions <strong>MUST</strong> have distinct types. Messages, codes, flags and details <strong>MUST NOT</strong> select the action, including in catch filters.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FEL-02" href="#FEL-02">FEL-02</a>
+</div><h3>Separate error details from user-facing messages</h3><div class="guide"><p>Prefer typed, read-only facts. Presentation owns wording and localization. Reserve <code>Exception.Message</code> for diagnostics. A caught type should already determine the action. Counts may determine pluralization. For permission alone a Boolean suffices. Share rule definitions between preview and execution.</p>
+</div><div class="formal">
+<p>Exceptions <strong>SHOULD</strong> carry typed read-only facts. Presentation <strong>MUST</strong> own wording and localization. Preview and execution <strong>MUST</strong> share rule definitions. A permission-only check <strong>MAY</strong> return a Boolean.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FEL-03" href="#FEL-03">FEL-03</a>
+</div><h3>Handle exceptions centrally unless local action is necessary</h3><div class="guide"><p>Let unexpected errors propagate. Catch locally to act, add context or translate at a boundary. Preserve the cause and avoid repeated logging. Across HTTP use the API contract (TYP-05).</p>
+</div><div class="formal">
+<p>Unexpected failures <strong>SHOULD</strong> propagate to central handling. Local catches <strong>SHOULD</strong> act, add context or translate at a boundary. Handlers <strong>MUST</strong> preserve causes and <strong>SHOULD</strong> avoid duplicate logging.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FEL-04" href="#FEL-04">FEL-04</a>
+</div><h3>Validate at relevant boundaries and make checks explicit</h3><div class="guide"><p>Trust types and established internal contracts where reasonable. Avoid repeated argument checks. Use an explicit braced <code>if</code> and an appropriate exception when necessary.</p>
+</div><div class="formal">
+<p>Authors <strong>SHOULD</strong> validate at relevant boundaries and trust established internal contracts. Necessary argument checks <strong>SHOULD</strong> use a braced <code>if</code> and an appropriate exception.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FEL-05" href="#FEL-05">FEL-05</a>
+</div><h3>Catch input errors early and stop at the first business rule failure</h3><div class="guide"><p>Show known errors and prevent known prohibited actions. Validate requests and cross-field relationships on the server, reporting multiple input errors together where useful. MVC and Razor Pages binding can report parsing errors before validation. At execution, read current state and recheck business rules in priority order, throwing on the first failure. Concurrent writes remain possible (DB-07).</p>
+</div><div class="formal">
+<p>Clients <strong>SHOULD</strong> prevent known invalid actions. Servers <strong>MUST</strong> validate inputs and relationships and <strong>MAY</strong> report input errors together. Execution <strong>MUST</strong> recheck current business state in priority order and stop at the first business failure.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FEL-06" href="#FEL-06">FEL-06</a>
+</div><h3>Use separate exception hierarchies for business rule failures and missing resources</h3><div class="guide"><p>Derive business exceptions from an abstract <code>BusinessException</code> with no additional properties. Derive <code>NotFoundException</code> directly from <code>Exception</code>. Catch specific subtypes as needed. A required <code>Get</code> may throw a resource-specific exception. An optional <code>Find</code> returns <code>null</code> (DB-08).</p>
+</div><div class="formal">
+<p>Business exceptions <strong>MUST</strong> derive from a property-free abstract <code>BusinessException</code>. <code>NotFoundException</code> <strong>MUST</strong> derive directly from <code>Exception</code>.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FEL-07" href="#FEL-07">FEL-07</a>
+</div><h3>Translate technical errors at a clearly defined boundary</h3><div class="guide"><p>Use <code>catch when</code> for an external failure with exactly one business interpretation, such as a particular uniqueness constraint. Preserve the real cause as <code>InnerException</code>. Let ambiguous errors propagate and retain the technical meaning of connection failures. Never select user actions by inspecting inner exceptions. Invent no cause for a state check or empty query. Reserve <code>KeyNotFoundException</code> for collection lookups.</p>
+</div><div class="formal">
+<p>A boundary <strong>MAY</strong> translate an external failure via a catch filter only for an unambiguous cause. It <strong>MUST</strong> preserve that cause as <code>InnerException</code> and propagate ambiguous failures. Handlers <strong>MUST NOT</strong> fabricate causes or select user actions by inner exception. <code>KeyNotFoundException</code> is reserved for collection lookups.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FEL-08" href="#FEL-08">FEL-08</a>
+</div><h3>Place user-facing error messages according to their use</h3><div class="guide"><p>Keep one-off messages in the component. Group reused text in a static presentation class per business area. Use resources when localization warrants them.</p>
+</div><div class="formal">
+<p>Components <strong>SHOULD</strong> own single-use messages. Shared text <strong>SHOULD</strong> be grouped by business area in presentation. Localization <strong>MAY</strong> use resources.</p>
+
+</div></article>
+</section>
+<section id="chapter-15"><h2><small>Chapter 15</small>Null handling and compiler warnings</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="NULL-01" href="#NULL-01">NULL-01</a>
+</div><h3>Use ?. and ?? for optional values</h3><div class="guide"><p>Use <code>owner?.Team?.Name ?? "Unassigned"</code> for a shared fallback. Branch explicitly when absence requires action.</p>
+</div><div class="formal">
+<p>Shared fallbacks <strong>SHOULD</strong> use <code>?.</code> and <code>??</code>. Absence requiring action <strong>SHOULD</strong> use an explicit branch.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="NULL-02" href="#NULL-02">NULL-02</a>
+</div><h3>Avoid the null-forgiving operator in ordinary application code</h3><div class="guide"><p>Express optionality in types. Use <code>OfType&lt;T&gt;()</code> to keep present objects after projection. Reserve <code>!</code> for justified framework guarantees such as assignment before use.</p>
+</div><div class="formal">
+<p>Types <strong>MUST</strong> express optionality. Projections <strong>SHOULD</strong> use <code>OfType&lt;T&gt;()</code> to retain present objects. Authors <strong>SHOULD NOT</strong> use <code>!</code> except for justified framework guarantees.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="NULL-03" href="#NULL-03">NULL-03</a>
+</div><h3>Return an empty collection when there are no items</h3><div class="guide"><p>Keep collections non-null and directly iterable, including required collections under TYP-02.</p>
+</div><div class="formal">
+<p>Collections <strong>MUST</strong> be non-null and iterable even when empty.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="NULL-04" href="#NULL-04">NULL-04</a>
+</div><h3>Treat nullable warnings as errors in new projects</h3><div class="guide"><p>Enable nullable reference types and append <code>nullable</code> to existing <code>WarningsAsErrors</code>. Respect established settings elsewhere and introduce no new warnings.</p>
+</div><div class="formal">
+<p>New projects <strong>MUST</strong> enable nullable references and append <code>nullable</code> to <code>WarningsAsErrors</code>. Existing projects <strong>MUST</strong> retain established settings and avoid new warnings.</p>
+
+</div></article>
+</section>
+<section id="chapter-16"><h2><small>Chapter 16</small>Asynchronous work, parallelism and cancellation</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="ASYNC-01" href="#ASYNC-01">ASYNC-01</a>
+</div><h3>Write async and await explicitly</h3><div class="guide"><p>Use <code>async</code> and <code>await</code> even for direct forwarding.</p>
+</div><div class="formal">
+<p>Asynchronous methods <strong>SHOULD</strong> use explicit <code>async</code> and <code>await</code>, including direct forwarding.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ASYNC-02" href="#ASYNC-02">ASYNC-02</a>
+</div><h3>Require cancellationToken internally</h3><div class="guide"><p>Only the outermost application boundary may offer a default token on the caller's contract. Require and forward it internally wherever supported. A public repository interface still serves an internal role.</p>
+</div><div class="formal">
+<p>Only the outermost boundary <strong>MAY</strong> offer a default cancellation token. Internal contracts <strong>MUST</strong> require and forward it wherever supported, subject to ASYNC-05.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ASYNC-03" href="#ASYNC-03">ASYNC-03</a>
+</div><h3>Start sequentially and introduce parallelism when needed</h3><div class="guide"><p>Start with sequential calls. Prefer batching for many items when available. Bound necessary concurrency according to the integration.</p>
+</div><div class="formal">
+<p>Work <strong>SHOULD</strong> start sequentially and favor batching. Concurrent work <strong>SHOULD</strong> have limits appropriate to the integration.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ASYNC-04" href="#ASYNC-04">ASYNC-04</a>
+</div><h3>Check for cancellation where work would otherwise continue</h3><div class="guide"><p>Normally forward the token. During long computations or around noncancelable calls, use <code>cancellationToken.ThrowIfCancellationRequested()</code> at suitable points such as between iterations.</p>
+</div><div class="formal">
+<p>Long computations and noncancelable operations <strong>SHOULD</strong> include explicit cancellation checks where work would otherwise continue.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ASYNC-05" href="#ASYNC-05">ASYNC-05</a>
+</div><h3>Decide when caller cancellation should stop applying</h3><div class="guide"><p>Decide per post-save step. Forward cancellation if omission is acceptable. Detach with <code>CancellationToken.None</code> if work must continue despite caller cancellation. Other failures remain possible. For recovery after process interruption, consider persisting the task alongside the change in an outbox.</p>
+</div><div class="formal">
+<p>Each post-save operation <strong>MUST</strong> decide whether omission is acceptable. Optional work <strong>SHOULD</strong> forward caller cancellation. Required work <strong>MUST</strong> detach from it with <code>CancellationToken.None</code>. Durable recovery <strong>MAY</strong> require a transactional outbox.</p>
+
+</div></article>
+</section>
+<section id="chapter-17"><h2><small>Chapter 17</small>Entity Framework Core and database access</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="EF-01" href="#EF-01">EF-01</a>
+</div><h3>Match the context lifetime to the use case</h3><div class="guide"><p>Inject <code>DbContext</code> when its lifetime matches the unit of work. Consider <code>IDbContextFactory&lt;TContext&gt;</code> per operation in Blazor Server. The creator disposes factory-created contexts. Each writing repository method saves its work (DB-05). Guard against unintended pending changes in reused contexts.</p>
+</div><div class="formal">
+<p>A context <strong>MUST</strong> match its unit of work. Creators <strong>MUST</strong> dispose of factory-created contexts. Reuse <strong>MUST</strong> guard against saving unrelated pending changes.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="EF-02" href="#EF-02">EF-02</a>
+</div><h3>Mark read queries with AsNoTracking</h3><div class="guide"><p>Use explicit <code>AsNoTracking()</code> for pure reads. Use normal tracking for updates within one context. Verify the project's tracking defaults.</p>
+</div><div class="formal">
+<p>Pure reads <strong>SHOULD</strong> explicitly use <code>AsNoTracking()</code>. Updates in one context <strong>SHOULD</strong> use normal tracking. Authors <strong>SHOULD</strong> verify configured defaults.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="EF-03" href="#EF-03">EF-03</a>
+</div><h3>Map complete models with a separate static class</h3><div class="guide"><p>Materialize only the entities required and explicitly map them in persistence. Fetch independently managed notes and attachments only for details.</p>
+</div><div class="formal">
+<p>Repositories <strong>SHOULD</strong> materialize only required entities and map complete models in a separate static class. Independent children <strong>SHOULD</strong> load only for detail reads.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="EF-04" href="#EF-04">EF-04</a>
+</div><h3>Project directly when a read model needs only some fields</h3><div class="guide"><p>Select necessary fields directly for lists and specialized views. Use EF-03 for complete models. Keep <code>IQueryable</code> and entities inside repositories.</p>
+</div><div class="formal">
+<p>Partial views <strong>SHOULD</strong> project required fields directly. Repositories <strong>MUST NOT</strong> expose entities or <code>IQueryable</code>.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="EF-05" href="#EF-05">EF-05</a>
+</div><h3>Build dynamic search queries in steps</h3><div class="guide"><p>Extend one query using an explicit <code>if</code> per optional filter. Extract a private filter method for many or repeated filters, preserving visible steps.</p>
+</div><div class="formal">
+<p>Dynamic queries <strong>SHOULD</strong> extend one query with an explicit condition per optional filter. Repeated or numerous filters <strong>MAY</strong> use a private method.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="EF-06" href="#EF-06">EF-06</a>
+</div><h3>Select a match according to the purpose of the query</h3><div class="guide"><p>Use <code>SingleOrDefaultAsync</code> to detect duplicates, deterministic ordering with <code>FirstOrDefaultAsync</code> to choose among several matches, and EF's <code>FindAsync</code> for primary keys when tracked instances are welcome. A repository's <code>Find</code> contract describes absence independently of the EF method.</p>
+</div><div class="formal">
+<p>Uniqueness checks <strong>SHOULD</strong> use <code>SingleOrDefaultAsync</code>. Choosing one of several matches <strong>MUST</strong> use deterministic ordering. EF <code>FindAsync</code> <strong>MAY</strong> serve primary key lookups when tracked instances are acceptable.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="EF-07" href="#EF-07">EF-07</a>
+</div><h3>Update with a fully mapped entity</h3><div class="guide"><p>For full updates, statically map the existing ID and all writable values, call <code>Update</code> and save without reloading. Check for an already tracked instance with that key. The simple case excludes related objects.</p>
+</div><div class="formal">
+<p>Simple full updates <strong>SHOULD</strong> map the existing ID and all writable fields, call <code>Update</code> and save without reloading. Repositories <strong>MUST</strong> account for instances already tracked under that key.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="EF-08" href="#EF-08">EF-08</a>
+</div><h3>Make the scope of updates explicit in the contract</h3><div class="guide"><p>Separate base reads, details and writes by type. Persist only owned fields and relationships saved together. Test that saving status from an older view preserves a newly added note. For whole-collection replacement, synchronize additions and removals. Empty means clear. Handle deletions separately from <code>Update</code>.</p>
+</div><div class="formal">
+<p>Contracts <strong>MUST</strong> separate base models, details and writes. Saves <strong>MUST</strong> preserve independently edited children. Whole-collection replacement <strong>MUST</strong> synchronize additions and removals, including clearing on empty input. Deletions require separate handling.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="EF-09" href="#EF-09">EF-09</a>
+</div><h3>Combine attributes with the Fluent API</h3><div class="guide"><p>Use entity attributes for simple column rules and separate <code>IEntityTypeConfiguration&lt;T&gt;</code> classes for complex mappings. Make constraints and convention overrides clear, define each once and register configurations explicitly in <code>OnModelCreating</code>.</p>
+</div><div class="formal">
+<p>Simple column rules <strong>SHOULD</strong> use attributes. Complex mappings <strong>SHOULD</strong> use separate configuration classes registered explicitly in <code>OnModelCreating</code>. Each constraint <strong>SHOULD</strong> have one definition.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="EF-10" href="#EF-10">EF-10</a>
+</div><h3>Use direct SQL for demonstrated performance problems</h3><div class="guide"><p>Start with LINQ. For measured bottlenecks, consider SQL inside the repository and compare both results and performance.</p>
+</div><div class="formal">
+<p>Queries <strong>SHOULD</strong> start with LINQ. Repositories <strong>MAY</strong> use direct SQL for measured bottlenecks after comparing results and performance.</p>
+
+</div></article>
+</section>
+<section id="chapter-18"><h2><small>Chapter 18</small>Architecture, layers and project structure</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="ARK-01" href="#ARK-01">ARK-01</a>
+</div><h3>Start with layers and add project boundaries when they serve a purpose</h3><div class="guide"><p>Start with layers. Split projects to enforce concrete boundaries. Follow existing names or use <code>Organization.System.Layer</code> for new projects. One possible dependency layout follows.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Project</th>
+<th>Direct references</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Domain</td>
+<td>None</td>
+</tr>
+<tr class="even">
+<td>Application.Abstractions</td>
+<td>Domain</td>
+</tr>
+<tr class="odd">
+<td>Application</td>
+<td>Application.Abstractions, Domain and any directly used public client contracts</td>
+</tr>
+<tr class="even">
+<td>Persistence</td>
+<td>Application and Domain</td>
+</tr>
+<tr class="odd">
+<td>Infrastructure</td>
+<td>Application and, as needed, Domain and clients</td>
+</tr>
+<tr class="even">
+<td>Presentation</td>
+<td>Application.Abstractions and Domain when needed</td>
+</tr>
+<tr class="odd">
+<td>Web</td>
+<td>Presentation, Application, Persistence and optionally Infrastructure</td>
+</tr>
+<tr class="even">
+<td>Contracts</td>
+<td>Independent of Domain and Application</td>
+</tr>
+<tr class="odd">
+<td>Client</td>
+<td>Contracts when distributed separately</td>
+</tr>
+</tbody>
+</table>
+</div><div class="formal">
+<p>Solutions <strong>SHOULD</strong> begin with layers. Projects <strong>SHOULD</strong> enforce concrete boundaries and follow established names or <code>Organization.System.Layer</code>.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ARK-02" href="#ARK-02">ARK-02</a>
+</div><h3>Route presentation code through application services</h3><div class="guide"><p>Route even simple reads through service interfaces accessible to presentation. Place repositories' interfaces and application-specific dependencies in Application. Avoid direct and transitive references to it from Presentation. Keep components separate from Web startup, which may need implementation references for registration.</p>
+</div><div class="formal">
+<p>Presentation <strong>MUST</strong> use application service interfaces even for simple reads. It <strong>MUST NOT</strong> gain direct or transitive access to application internals or repository contracts. Separate startup code <strong>MAY</strong> reference implementations for registration.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ARK-03" href="#ARK-03">ARK-03</a>
+</div><h3>Enforce boundaries with project dependencies and access modifiers</h3><div class="guide"><p>Inspect public contracts exposed by each new reference. Keep implementations <code>internal</code> (DI-07). An accessible repository interface can still bypass services. Let project structure support compiler enforcement. Architecture tests and custom analyzers are optional.</p>
+</div><div class="formal">
+<p>Authors <strong>MUST</strong> review exposed contracts and enforce boundaries through references and accessibility. They <strong>MAY</strong> add architecture tests or analyzers.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ARK-04" href="#ARK-04">ARK-04</a>
+</div><h3>Keep calls between application services infrequent and directional</h3><div class="guide"><p>Allow justified one-way calls. Avoid cycles. Revisit ownership before adding repeated cross-service calls.</p>
+</div><div class="formal">
+<p>Service calls <strong>SHOULD</strong> be infrequent and directional. Dependencies <strong>MUST NOT</strong> form cycles. Repeated cross-service calls <strong>SHOULD</strong> prompt an ownership review.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ARK-05" href="#ARK-05">ARK-05</a>
+</div><h3>Place shared types with the owner of the concept</h3><div class="guide"><p>Place business date ranges in Domain and <code>Pagination</code> and <code>SearchResult&lt;T&gt;</code> with their service contracts. Extract focused libraries for actual reuse.</p>
+</div><div class="formal">
+<p>Shared types <strong>SHOULD</strong> reside with the owner of the concept. Actual reuse <strong>MAY</strong> justify focused libraries.</p>
+
+</div></article>
+</section>
+<section id="chapter-19"><h2><small>Chapter 19</small>Design patterns</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="MÖN-01" href="#MÖN-01">MÖN-01</a>
+</div><h3>Start simple and consider patterns when they solve a problem</h3><div class="guide"><p>Prefer the simplest readable flow. Consider patterns early for complex boundaries and shared technical behavior. Explain the specific benefit and learning cost before adding structure.</p>
+</div><div class="formal">
+<p>Authors <strong>SHOULD</strong> choose the simplest readable flow and explain a pattern's benefit and learning cost before introducing it.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="MÖN-02" href="#MÖN-02">MÖN-02</a>
+</div><h3>Keep reads and writes together until they need to diverge</h3><div class="guide"><p>Start with one cohesive service interface per business area. Split read and write services or introduce commands, queries and handlers for demonstrated needs. A separate detail model alone rarely warrants CQRS.</p>
+</div><div class="formal">
+<p>Reads and writes <strong>SHOULD</strong> share a cohesive service interface until demonstrated needs justify separate operations, services or handlers.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="MÖN-03" href="#MÖN-03">MÖN-03</a>
+</div><h3>Call services directly</h3><div class="guide"><p>Call named service interfaces directly so readers can trace execution. Avoid routinely routing internal calls through a mediator.</p>
+</div><div class="formal">
+<p>Callers <strong>SHOULD</strong> invoke named service interfaces directly and avoid routine mediation.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="MÖN-04" href="#MÖN-04">MÖN-04</a>
+</div><h3>Choose a strategy based on the complexity of the variation</h3><div class="guide"><p>A <code>switch</code> and named methods may suffice. Consider Strategy when variants develop independently, require different dependencies or become hard to understand together.</p>
+</div><div class="formal">
+<p>Simple variation <strong>MAY</strong> use a switch and named methods. Independent or complex variants with distinct dependencies <strong>MAY</strong> warrant Strategy.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="MÖN-05" href="#MÖN-05">MÖN-05</a>
+</div><h3>Let delivery requirements determine how follow-up work runs</h3><div class="guide"><p>Show ordinary steps explicitly. For asynchronous delivery to another system or recovery after interruption, assess durable messages or jobs under ASYNC-05. Messaging decisions remain open. Kafka and Hangfire are examples, with no default product choice.</p>
+</div><div class="formal">
+<p>Ordinary follow-up steps <strong>SHOULD</strong> remain explicit. Asynchronous or recoverable delivery <strong>SHOULD</strong> prompt an assessment of durable messages or jobs.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="MÖN-06" href="#MÖN-06">MÖN-06</a>
+</div><h3>Construct objects directly until creation becomes a separate responsibility</h3><div class="guide"><p>Keep constructors and initializers near use. Consider a factory when creation involves substantial logic, such as recurring rules for valid initial values.</p>
+</div><div class="formal">
+<p>Construction <strong>SHOULD</strong> remain near use. Substantial creation logic <strong>MAY</strong> justify a factory.</p>
+
+</div></article>
+</section>
+<section id="chapter-20"><h2><small>Chapter 20</small>API design and contracts</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="API-01" href="#API-01">API-01</a>
+</div><h3>Keep controllers thin</h3><div class="guide"><p>Use ASP.NET Core MVC with <code>[ApiController]</code>. Handle HTTP and map inputs and results in controllers. Delegate use cases and current business rules to application services.</p>
+</div><div class="formal">
+<p>HTTP endpoints <strong>SHOULD</strong> use MVC with <code>[ApiController]</code>. Controllers <strong>MUST</strong> delegate use cases and business rules to application services and limit themselves to HTTP and mapping.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="API-02" href="#API-02">API-02</a>
+</div><h3>Start with resources and justify special operations</h3><div class="guide"><p>Prefer resource changes with the API's chosen update format. Invoke business operations with their checks, avoiding direct status assignment to database entities. Consider a dedicated endpoint when an operation needs specific evidence and returns its own receipt.</p>
+</div><div class="formal">
+<p>APIs <strong>SHOULD</strong> favor resource changes and <strong>MUST</strong> invoke the appropriate business checks. An operation with distinct evidence and a receipt <strong>MAY</strong> have a dedicated endpoint.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="API-03" href="#API-03">API-03</a>
+</div><h3>Use separate contracts for requests and responses</h3><div class="guide"><p>Define distinct create, update and response types, plus operation-specific input types as needed. Exposing a field for reading grants no write permission.</p>
+</div><div class="formal">
+<p>Create, update and response contracts <strong>MUST</strong> be distinct. A readable field <strong>MUST NOT</strong> imply write permission.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="API-04" href="#API-04">API-04</a>
+</div><h3>Group contracts by business area</h3><div class="guide"><p>Start with a simple standalone contracts project (TYP-05). Add subfolders when navigation improves.</p>
+</div><div class="formal">
+<p>Standalone contract projects <strong>SHOULD</strong> group types by business area and add folders as needed.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="API-05" href="#API-05">API-05</a>
+</div><h3>Return results directly</h3><div class="guide"><p>Return a DTO or collection directly. Wrap results when metadata such as total count is needed.</p>
+</div><div class="formal">
+<p>APIs <strong>SHOULD</strong> return DTOs or collections directly. Results <strong>MAY</strong> be wrapped to carry metadata.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="API-06" href="#API-06">API-06</a>
+</div><h3>Translate ProblemDetails into specific client exceptions</h3><div class="guide"><p>Use <code>ProblemDetails</code> with stable <code>type</code> identifiers and typed details as needed. Compare the entire identifier under <a href="https://www.rfc-editor.org/rfc/rfc9457.html#section-3.1.1">RFC 9457, section 3.1.1</a>. Two HTTP 409 responses may indicate different obstacles. Translate each into a client-owned exception independently of application types. Branch by exception type, never by <code>title</code>, <code>detail</code> or message. Presentation can format typed facts.</p>
+</div><div class="formal">
+<p>APIs <strong>MUST</strong> identify problems by stable <code>ProblemDetails.type</code> values. Clients <strong>MUST</strong> compare the full identifier per RFC 9457 §3.1.1 and translate known failures to client-owned exception types. They <strong>MUST NOT</strong> branch on human-readable text.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="API-07" href="#API-07">API-07</a>
+</div><h3>Write typed clients with HttpClient</h3><div class="guide"><p>Write methods by hand with injected <code>HttpClient</code>. Keep calls and response handling visible. Separate headers and logging under DRY-06.</p>
+</div><div class="formal">
+<p>Typed clients <strong>SHOULD</strong> use handwritten methods with injected <code>HttpClient</code> and visible response handling.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="API-08" href="#API-08">API-08</a>
+</div><h3>Tailor distribution to consumer needs</h3><div class="guide"><p>When controlling both ends, offer standalone contracts for consumers writing their own clients or a ready-made client package with implementation, contracts and exceptions.</p>
+</div><div class="formal">
+<p>Providers controlling both ends <strong>MAY</strong> distribute contracts alone or a ready-made client with contracts and exceptions according to consumer needs.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="API-09" href="#API-09">API-09</a>
+</div><h3>Start with explicit error handling for each operation</h3><div class="guide"><p>Read relevant error bodies before <code>EnsureSuccessStatusCode()</code>. A documented miss returns <code>null</code> for <code>Find</code> while <code>Get</code> requires a match. Consider centralizing shared translations or extracting distracting complexity while retaining operation-specific decisions.</p>
+</div><div class="formal">
+<p>Clients <strong>MUST</strong> inspect relevant error bodies before enforcing success. Documented absence <strong>MUST</strong> follow DB-08. Common translation <strong>MAY</strong> be extracted while retaining operation-specific decisions.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="API-10" href="#API-10">API-10</a>
+</div><h3>Preserve information about unknown problem types</h3><div class="guide"><p>Throw a specific integration exception for unknown problems. Preserve HTTP status and problem type for diagnosis. Status alone cannot establish a business cause.</p>
+</div><div class="formal">
+<p>Unknown problems <strong>MUST</strong> produce a distinct integration exception preserving HTTP status and problem type when available. Status alone <strong>MUST NOT</strong> imply a business cause.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="API-11" href="#API-11">API-11</a>
+</div><h3>Keep the API client independent and let the caller map in both directions</h3><div class="guide"><p>Even for one consumer, build the client independently. Use API request, response and path types in its interface. Own HTTP, serialization, deserialization and error translation there. Callers map both directions, including converting local IDs. Keep extracted mappers on the caller's side.</p>
+</div><div class="formal">
+<p>Clients <strong>MUST</strong> own their interfaces, API types, HTTP, serialization and error handling independently of callers. Callers <strong>MUST</strong> map both directions, including path IDs.</p>
+
+</div></article>
+</section>
+<section id="chapter-21"><h2><small>Chapter 21</small>Blazor and Razor components</h2>
+<div class="guide"><p>Follow comparable components. Deviate for concrete differences such as lifetime or state ownership.</p>
+</div>
+<article><div class="ids">
+<a id="BLZ-01" href="#BLZ-01">BLZ-01</a>
+</div><h3>Match file structure to component size</h3><div class="guide"><p>Start with markup and <code>@code</code> together. Separate code-behind when clearer, allowing <code>partial</code> here. Introduce a ViewModel for state and logic complexity under BLZ-07. Markup length alone is insufficient. Preserve normal business rule ownership.</p>
+</div><div class="formal">
+<p>Components <strong>SHOULD</strong> start with markup and code together. They <strong>MAY</strong> use partial code-behind for clarity. State complexity <strong>SHOULD</strong> determine the need for a view model.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="BLZ-02" href="#BLZ-02">BLZ-02</a>
+</div><h3>Split off parts that have a clear responsibility</h3><div class="guide"><p>Complexity, cohesive responsibility, independent state or reuse can each justify extraction. Check that the user's action stays easy to trace.</p>
+</div><div class="formal">
+<p>Authors <strong>MAY</strong> extract a component for cohesion, state, complexity or reuse. The user action <strong>SHOULD</strong> remain traceable.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="BLZ-03" href="#BLZ-03">BLZ-03</a>
+</div><h3>Let component responsibilities determine who loads data</h3><div class="guide"><p>Display components receive parent data. Independent features can load and update through services. Pass existing parent data where practical to avoid duplicate reads.</p>
+</div><div class="formal">
+<p>Display components <strong>SHOULD</strong> receive parent data. Independent features <strong>MAY</strong> load and update through services. Components <strong>SHOULD</strong> avoid duplicate reads.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="BLZ-04" href="#BLZ-04">BLZ-04</a>
+</div><h3>Choose parameters based on the information needed</h3><div class="guide"><p>Pass a few individual values or a coherent object when multiple properties matter. Introduce presentation models for view-specific structure or interpretation.</p>
+</div><div class="formal">
+<p>Parameters <strong>SHOULD</strong> convey a few values or one coherent object. View-specific structure <strong>MAY</strong> use a presentation model.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="BLZ-05" href="#BLZ-05">BLZ-05</a>
+</div><h3>Separate selection from execution</h3><div class="guide"><p>A generic selector reports a choice and the parent decides what follows. Independent components may execute and report success. Assign refresh responsibility so parent and child agree.</p>
+</div><div class="formal">
+<p>Generic selectors <strong>MUST</strong> report choices to their parent. Independent components <strong>MAY</strong> execute actions and report success. Refresh ownership <strong>MUST</strong> be clear.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="BLZ-06" href="#BLZ-06">BLZ-06</a>
+</div><h3>Indicate a component's role with an English suffix</h3><div class="guide"><p>Keep domain terms in the project's language (NAM-01). Typical role suffixes are <code>Page</code>, <code>Component</code>, <code>Form</code>, <code>Modal</code>, <code>Table</code> and <code>Select</code>.</p>
+</div><div class="formal">
+<p>Component names <strong>SHOULD</strong> combine the project's domain language with an English role suffix.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="BLZ-07" href="#BLZ-07">BLZ-07</a>
+</div><h3>Start with a passive ViewModel</h3><div class="guide"><p>Keep local mutable state and computed display values in a passive model. Avoid mutating shared or domain objects. Let components orchestrate calls. Use an active model when separate testing and coordination simplify complex loading, saving and available actions. Keep lifecycle and component communication in the component. Give each state one owner.</p>
+</div><div class="formal">
+<p>Each state <strong>MUST</strong> have one owner. View models <strong>SHOULD</strong> start passive and local. Complex coordination <strong>MAY</strong> justify an active model. Components <strong>MUST</strong> retain lifecycle and communication duties.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="BLZ-08" href="#BLZ-08">BLZ-08</a>
+</div><h3>Tie local state to the component's lifetime</h3><div class="guide"><p>Create passive models directly. Construct active models with injected dependencies or use per-component transient instances consistently. Assign disposal responsibility. Scoped services can span a server circuit or WebAssembly application, and DI can retain disposable transients.</p>
+</div><div class="formal">
+<p>Local state <strong>MUST</strong> follow the component lifetime. Passive models <strong>SHOULD</strong> be constructed directly. Active models <strong>MAY</strong> use per-component instances with explicit disposal ownership.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="BLZ-09" href="#BLZ-09">BLZ-09</a>
+</div><h3>Derive simple loading states</h3><div class="guide"><p>Show loading, error, missing result after completion, then data in priority order. Avoid duplicating an error message with a flag. Use one authoritative enum for complex, mutually exclusive states.</p>
+</div><div class="formal">
+<p>Views <strong>SHOULD</strong> prioritize loading, error, missing result after completion, then data. Derived states <strong>SHOULD</strong> avoid redundant flags. Complex exclusive states <strong>SHOULD</strong> use one enum.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="BLZ-10" href="#BLZ-10">BLZ-10</a>
+</div><h3>Reload when relevant inputs change</h3><div class="guide"><p>Use <code>OnInitializedAsync</code> for parameter-independent data. Compare relevant values in <code>OnParametersSetAsync</code> before reloading. Handle explicit retries and post-save reloads separately. Use <code>@key</code> to reset local state with identity.</p>
+</div><div class="formal">
+<p>Independent data <strong>SHOULD</strong> load on initialization. Parameter-dependent loads <strong>SHOULD</strong> compare relevant inputs before reloading. Retries and post-save refreshes <strong>SHOULD</strong> be explicit. Identity changes <strong>MAY</strong> reset state with <code>@key</code>.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="BLZ-11" href="#BLZ-11">BLZ-11</a>
+</div><h3>Protect the view from stale responses</h3><div class="guide"><p>For overlapping loads, assign each request an identity, cancel the previous one, forward the new token and leave the view valid before awaiting. Check identity before changing data, errors or indicators after awaits, including catch and finally. Invalidate and cancel on disposal. Release resources when each load finishes. Test late success and failure across 123 → 456 → 123. Skip these safeguards where overlap is impossible.</p>
+</div><div class="formal">
+<p>Overlapping loads <strong>MUST</strong> have distinct request identities, cancel superseded work and forward the new token. The view <strong>MUST</strong> remain valid before awaits. Every subsequent state change, including error and cleanup paths, <strong>MUST</strong> check identity. Disposal <strong>MUST</strong> invalidate and cancel loads. Each load <strong>MUST</strong> release its resources. Tests <strong>SHOULD</strong> cover late success and failure after returning to an earlier key.</p>
+
+</div></article>
+</section>
+<section id="chapter-22"><h2><small>Chapter 22</small>Blazor forms, validation and saving</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="FORM-01" href="#FORM-01">FORM-01</a>
+</div><h3>Give each form its own mutable model</h3><div class="guide"><p>Bind to a separate editor-owned model that allows incomplete input and preserves the original, even when fields match service inputs.</p>
+</div><div class="formal">
+<p>Forms <strong>MUST</strong> own a separate mutable editing model that permits incomplete input and preserves original values.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FORM-02" href="#FORM-02">FORM-02</a>
+</div><h3>Map when editing begins and when saving</h3><div class="guide"><p>Create a fresh model when editing starts. Preserve drafts across rerenders. Build service input from validated fields on save. Map simple values inline and use a static mapper for extensive or repeated mappings.</p>
+</div><div class="formal">
+<p>Editing <strong>MUST</strong> start from a fresh model, preserve drafts across rerenders and map validated values on save. Extensive or repeated mappings <strong>SHOULD</strong> use a static mapper.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FORM-03" href="#FORM-03">FORM-03</a>
+</div><h3>Choose binding based on what a change should do</h3><div class="guide"><p>Use <code>@bind-Value</code> for ordinary updates, <code>@bind-Value:after</code> for follow-up work, or explicit <code>Value</code>, <code>ValueChanged</code> and optionally <code>ValueExpression</code> to check or transform input before accepting it.</p>
+</div><div class="formal">
+<p>Ordinary updates <strong>SHOULD</strong> use <code>@bind-Value</code>. Follow-up work <strong>MAY</strong> use <code>@bind-Value:after</code>. Checks before acceptance <strong>SHOULD</strong> use explicit value and change parameters.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FORM-04" href="#FORM-04">FORM-04</a>
+</div><h3>Follow the project's validation pattern</h3><div class="guide"><p>Prefer DataAnnotations for fields and <code>IValidatableObject</code> for relationships. Follow established FluentValidation integration where present. Define each form rule once. Server checks still apply (FEL-05).</p>
+</div><div class="formal">
+<p>Forms <strong>SHOULD</strong> follow established validation conventions or use DataAnnotations and <code>IValidatableObject</code>. Each rule <strong>SHOULD</strong> have one definition. Server validation <strong>MUST</strong> still apply.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FORM-05" href="#FORM-05">FORM-05</a>
+</div><h3>Display errors where users can correct them</h3><div class="guide"><p>Show field errors beside controls. Add a linked summary for large forms. Present unassigned business errors at form level.</p>
+</div><div class="formal">
+<p>Field errors <strong>SHOULD</strong> appear beside controls. Long forms <strong>SHOULD</strong> add a linked summary. Unassigned business errors <strong>SHOULD</strong> appear at form level.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FORM-06" href="#FORM-06">FORM-06</a>
+</div><h3>Match validation to the user's workflow</h3><div class="guide"><p>In interactive forms validate edited fields on blur and all fields on save attempts. Delay untouched errors until then. Refresh visible errors during correction when useful. Field validation alone may miss relationships. Explicitly recheck a displayed end-date error when the start date changes if immediate feedback is needed.</p>
+</div><div class="formal">
+<p>Interactive forms <strong>SHOULD</strong> validate edited fields on blur and defer untouched errors until a save attempt. Saving <strong>MUST</strong> validate the full model. Related visible errors <strong>MAY</strong> update during correction.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FORM-07" href="#FORM-07">FORM-07</a>
+</div><h3>Let users try to save and show what needs correcting</h3><div class="guide"><p>Keep Save available for invalid input. Validation blocks service calls and shows errors. Disable Save during saving or when the action is unavailable. Assess editing permission independently of validity.</p>
+</div><div class="formal">
+<p>Invalid input <strong>SHOULD</strong> leave Save available. Validation <strong>MUST</strong> block invalid service calls and display errors. Unavailable or ongoing actions <strong>SHOULD</strong> disable Save independently of validity.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FORM-08" href="#FORM-08">FORM-08</a>
+</div><h3>Detect unsaved changes with EditContext</h3><div class="guide"><p>Use <code>EditContext.IsModified()</code> for change tracking. Reverting a value may leave it marked. Compare against an independent baseline if reverting must suppress warnings. Verify record equality for nested objects and collections.</p>
+</div><div class="formal">
+<p>Change tracking <strong>SHOULD</strong> use <code>EditContext.IsModified()</code>. When reverting must suppress warnings, forms <strong>MUST</strong> compare against an independent baseline with suitable equality semantics.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FORM-09" href="#FORM-09">FORM-09</a>
+</div><h3>Protect unsaved work during navigation</h3><div class="guide"><p>Apply one check to canceling, switching records and navigating away, including external navigation where supported. Leave immediately when unchanged. Otherwise confirm discard. Keep input when editing continues. After discard reopen from saved values.</p>
+</div><div class="formal">
+<p>Cancellation, record changes and navigation <strong>MUST</strong> protect unsaved work where supported. Unchanged forms <strong>SHOULD</strong> exit immediately. Users <strong>MUST</strong> confirm discard, retain input when continuing and reopen saved values after discard.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FORM-10" href="#FORM-10">FORM-10</a>
+</div><h3>Prevent duplicate save calls</h3><div class="guide"><p>Disable Save and guard <code>_isSaving</code> before the first <code>await</code>. Reset in <code>finally</code>. Add appropriate server protection when duplicates have serious consequences. Treat concurrent edits separately (DB-07).</p>
+</div><div class="formal">
+<p>Forms <strong>MUST</strong> disable Save and set a duplicate-submit guard before awaiting, then reset it in <code>finally</code>. Consequential duplicates <strong>MUST</strong> also have server protection.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FORM-11" href="#FORM-11">FORM-11</a>
+</div><h3>Distinguish saving from refreshing the view</h3><div class="guide"><p>When staying on the page, normally reload after saving. Use a complete service response directly or update manually for simple, fully predictable changes. Preserve input after rejection. A confirmed save establishes a new baseline even if refresh fails. Report that distinction and retry only the read. Preserve newer edits. If the write outcome is uncertain, explain and verify it before retrying.</p>
+</div><div class="formal">
+<p>Views <strong>SHOULD</strong> reload after a save unless the outcome is complete or predictable. Rejection <strong>MUST</strong> preserve input. A confirmed save <strong>MUST</strong> establish a new baseline even if refresh fails. The UI <strong>MUST</strong> distinguish failures, preserve newer edits and retry only the failed read. An uncertain write <strong>MUST</strong> be verified before retry.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FORM-12" href="#FORM-12">FORM-12</a>
+</div><h3>Choose the dialog based on its content</h3><div class="guide"><p>Use a shared service for simple confirmations, keeping decisions and actions together. Give complex or stateful dialogs and forms their own component, opened according to project conventions.</p>
+</div><div class="formal">
+<p>Simple confirmations <strong>SHOULD</strong> use a shared service. Complex or stateful dialogs <strong>SHOULD</strong> have dedicated components.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FORM-13" href="#FORM-13">FORM-13</a>
+</div><h3>Match feedback to what users need to see</h3><div class="guide"><p>Show local feedback at the form. Use shared notifications across navigation. Omit redundant confirmation when results are evident. Keep important messages available for later reading.</p>
+</div><div class="formal">
+<p>Local feedback <strong>SHOULD</strong> stay at the form. Notifications <strong>MAY</strong> span navigation. Obvious outcomes <strong>MAY</strong> omit confirmation. Important messages <strong>SHOULD</strong> remain available.</p>
+
+</div></article>
+</section>
+<section id="chapter-23"><h2><small>Chapter 23</small>Razor markup, CSS and reusable components</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="UI-01" href="#UI-01">UI-01</a>
+</div><h3>Format parameters consistently</h3><div class="guide"><p>Keep short tags on one line. For complex tags put each parameter on a separate indented line, closing on the last parameter's line. Follow project conventions.</p>
+</div><div class="formal">
+<p>Short tags <strong>SHOULD</strong> remain on one line. Complex tags <strong>SHOULD</strong> place one indented parameter per line and close on the last parameter line, following local conventions.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="UI-02" href="#UI-02">UI-02</a>
+</div><h3>Combine semantic HTML with the project's component library</h3><div class="guide"><p>Use semantic HTML for sections, headings and paragraphs. Use library controls, forms and dialogs for consistent behavior. Wrap components for concrete benefits such as shared accessibility.</p>
+</div><div class="formal">
+<p>Views <strong>SHOULD</strong> combine semantic HTML structure with established library controls. Wrappers <strong>SHOULD</strong> provide a concrete benefit.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="UI-03" href="#UI-03">UI-03</a>
+</div><h3>Place CSS where it belongs</h3><div class="guide"><p>Share colors, typography, layout and recurring patterns. Use isolated CSS only when component-specific rules exist. Reuse suitable utilities. Consider inline CSS for runtime values.</p>
+</div><div class="formal">
+<p>Common styles <strong>SHOULD</strong> be shared. Isolated CSS <strong>SHOULD</strong> serve component-specific needs. Runtime values <strong>MAY</strong> use inline styles.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="UI-04" href="#UI-04">UI-04</a>
+</div><h3>Keep table content visible in the view</h3><div class="guide"><p>Write small specialized tables in HTML. Share loading, empty states and paging with header and row templates. Use supported declarative columns. Avoid generating whole tables from metadata by default.</p>
+</div><div class="formal">
+<p>Tables <strong>SHOULD</strong> keep headers and rows visible in markup. Shared behavior <strong>MAY</strong> use templates or declarative columns. Authors <strong>SHOULD</strong> avoid metadata-driven generation by default.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="UI-05" href="#UI-05">UI-05</a>
+</div><h3>Centralize recurring form field responsibilities</h3><div class="guide"><p>Combine labels, unique IDs, controls, errors, accessibility attributes, validation and styling in standard field components. Special fields may use a layout wrapper or explicit markup. Verify associations and keep field choice and order visible.</p>
+</div><div class="formal">
+<p>Standard field components <strong>SHOULD</strong> centralize labels, unique IDs, controls, errors, accessible associations and styles. Special fields <strong>MAY</strong> use explicit markup. Authors <strong>MUST</strong> verify associations and keep field order visible.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="UI-06" href="#UI-06">UI-06</a>
+</div><h3>Handle variation through composition and specialization</h3><div class="guide"><p>Before adding Boolean parameters, identify what varies. Compose varying content, specialize cohesive features with their own rules, and group related settings such as pagination. Bundling unrelated flags preserves their complexity.</p>
+</div><div class="formal">
+<p>Authors <strong>SHOULD</strong> compose varying content, specialize cohesive features and group related settings before adding Boolean parameters. Unrelated flags <strong>SHOULD NOT</strong> be bundled.</p>
+
+</div></article>
+</section>
+<section id="chapter-24"><h2><small>Chapter 24</small>Test strategy and scope</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="TEST-01" href="#TEST-01">TEST-01</a>
+</div><h3>Start with business behavior and expand coverage based on risk</h3><div class="guide"><p>Cover normal behavior, blockers, their precedence when several apply and permitted effects. Add technical failures and cancellation cases according to impact, complexity, change frequency and defect history.</p>
+</div><div class="formal">
+<p>Tests <strong>SHOULD</strong> cover normal behavior, blockers, their precedence and permitted effects. Risk <strong>SHOULD</strong> determine technical failure and cancellation coverage.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-02" href="#TEST-02">TEST-02</a>
+</div><h3>Cover simple forwarding methods in context</h3><div class="guide"><p>A method that only forwards a call needs no separate unit test. Cover important wiring through integration or a wider flow. Test any behavior the method adds.</p>
+</div><div class="formal">
+<p>Pure forwarding <strong>MAY</strong> be tested through a broader flow. Tests <strong>MUST</strong> exercise any added behavior.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-03" href="#TEST-03">TEST-03</a>
+</div><h3>Isolate what interferes with the scenario</h3><div class="guide"><p>Use real deterministic logic, even across several classes. Substitute dependencies that make scenarios hard to control or understand. Exercise persistence in integration tests.</p>
+</div><div class="formal">
+<p>Tests <strong>SHOULD</strong> use real deterministic logic, substitute disruptive dependencies and exercise persistence through integration tests.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-04" href="#TEST-04">TEST-04</a>
+</div><h3>Verify observable results</h3><div class="guide"><p>Check results, state, errors and effects. Verify call counts or ordering only when required. For example, denied operations must perform no writes.</p>
+</div><div class="formal">
+<p>Tests <strong>SHOULD</strong> verify observable results, state, errors and effects. Call order and counts <strong>SHOULD</strong> be asserted only when required.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-05" href="#TEST-05">TEST-05</a>
+</div><h3>Test private methods through public behavior</h3><div class="guide"><p>Avoid reflection or wider visibility solely for tests. Extract a distinct responsibility into its own class. Use <code>InternalsVisibleTo</code> for intentionally internal types under DI-07.</p>
+</div><div class="formal">
+<p>Tests <strong>SHOULD</strong> exercise private methods through public behavior without reflection or wider visibility. Intentionally internal types <strong>MAY</strong> use <code>InternalsVisibleTo</code>.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-06" href="#TEST-06">TEST-06</a>
+</div><h3>Use code coverage to find overlooked scenarios</h3><div class="guide"><p>Review changed behavior, missing scenarios and faults the assertions would miss. No fixed coverage percentage applies.</p>
+</div><div class="formal">
+<p>Reviewers <strong>SHOULD</strong> use coverage to find missing scenarios and evaluate which faults assertions would detect. No fixed percentage applies.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-07" href="#TEST-07">TEST-07</a>
+</div><h3>Take responsibility for tests when changing code</h3><div class="guide"><p>Inspect existing tests and conventions. Add or adjust tests for changed behavior and practical regressions. Weigh substantial new infrastructure against its value. Run relevant old and new tests and disclose gaps under TEST-49–51.</p>
+</div><div class="formal">
+<p>Authors <strong>MUST</strong> assess affected tests, cover changed behavior and practical regressions, run relevant tests and report gaps. Substantial new infrastructure <strong>SHOULD</strong> be weighed against its benefit.</p>
+
+</div></article>
+</section>
+<section id="chapter-25"><h2><small>Chapter 25</small>Test structure, naming and readability</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="TEST-08" href="#TEST-08">TEST-08</a>
+</div><h3>Choose xUnit for new projects</h3><div class="guide"><p>Keep the established framework in existing projects.</p>
+</div><div class="formal">
+<p>New projects <strong>SHOULD</strong> use xUnit. Existing projects <strong>SHOULD</strong> retain their framework.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-09" href="#TEST-09">TEST-09</a>
+</div><h3>Follow the project's choice of assertions</h3><div class="guide"><p>Use FluentAssertions where established. Otherwise prefer built-in assertions and avoid adding a package just for syntax.</p>
+</div><div class="formal">
+<p>Tests <strong>SHOULD</strong> retain established assertion conventions, including FluentAssertions. Otherwise they <strong>SHOULD</strong> use built-in assertions.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-10" href="#TEST-10">TEST-10</a>
+</div><h3>Name each test after the method, scenario and expected result</h3><div class="guide"><p>Follow local conventions. Otherwise use <code>Method_Scenario_ExpectedResult</code>, preserving <code>Async</code> and the codebase language.</p>
+</div><div class="formal">
+<p>Test names <strong>SHOULD</strong> follow local conventions or <code>Method_Scenario_ExpectedResult</code>, preserving <code>Async</code> and the project language.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-11" href="#TEST-11">TEST-11</a>
+</div><h3>Separate Arrange, Act and Assert with blank lines</h3><div class="guide"><p>Use spacing to show the three phases. Omit routine phase comments.</p>
+</div><div class="formal">
+<p>Tests <strong>SHOULD</strong> separate arrangement, action and assertions with blank lines and omit routine phase comments.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-12" href="#TEST-12">TEST-12</a>
+</div><h3>Name the object under test by its role</h3><div class="guide"><p>Prefer <code>service</code> or a more specific name over <code>sut</code>.</p>
+</div><div class="formal">
+<p>The subject <strong>SHOULD</strong> have a role-specific name such as <code>service</code>.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-13" href="#TEST-13">TEST-13</a>
+</div><h3>Start with one test class per production class</h3><div class="guide"><p>Split unwieldy test classes by method or feature. Avoid partial classes.</p>
+</div><div class="formal">
+<p>Tests <strong>SHOULD</strong> start with one class per production class. Large suites <strong>MAY</strong> split by feature or method and <strong>SHOULD</strong> avoid partial classes.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-14" href="#TEST-14">TEST-14</a>
+</div><h3>Make test preconditions visible</h3><div class="guide"><p>Keep scenario setup local. Use constructors for common setup and factories for complex data. Avoid hidden base-class setup and dependencies between tests.</p>
+</div><div class="formal">
+<p>Setup <strong>SHOULD</strong> make preconditions visible. Constructors <strong>MAY</strong> share common setup and factories <strong>MAY</strong> create complex inputs. Tests <strong>MUST NOT</strong> depend on each other.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-15" href="#TEST-15">TEST-15</a>
+</div><h3>Verify one coherent behavior per test</h3><div class="guide"><p>Several assertions can describe one outcome. Compare entire objects only when equality semantics and every compared value matter.</p>
+</div><div class="formal">
+<p>Each test <strong>SHOULD</strong> specify one coherent outcome. Multiple assertions <strong>MAY</strong> describe it. Whole-object comparisons <strong>SHOULD</strong> require meaningful equality across all compared values.</p>
+
+</div></article>
+</section>
+<section id="chapter-26"><h2><small>Chapter 26</small>Test doubles, test data and parameterized tests</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="TEST-16" href="#TEST-16">TEST-16</a>
+</div><h3>Choose a test double based on the behavior to simulate</h3><div class="guide"><p>Use the project's mocking library for simple responses. A small handwritten fake can express shared state across calls more clearly.</p>
+</div><div class="formal">
+<p>Tests <strong>SHOULD</strong> use established mocks for simple responses and <strong>MAY</strong> use a handwritten fake for shared state.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-17" href="#TEST-17">TEST-17</a>
+</div><h3>Verify important calls and choose strictness based on risk</h3><div class="guide"><p>Configure decisive responses explicitly, even <code>false</code>. Allow incidental calls unless unexpected interactions pose a risk. Assert important effects.</p>
+</div><div class="formal">
+<p>Tests <strong>MUST</strong> explicitly configure decisive responses and verify important effects. Incidental calls <strong>MAY</strong> be allowed where risk permits.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-18" href="#TEST-18">TEST-18</a>
+</div><h3>Show what makes the test data relevant</h3><div class="guide"><p>Construct small inputs directly. For larger immutable models, start from a valid factory result and use <code>with</code>. Use named scenarios to keep closure status, date and actor consistent.</p>
+</div><div class="formal">
+<p>Simple inputs <strong>SHOULD</strong> be constructed directly. Complex data <strong>MAY</strong> use valid factories and <code>with</code>. Scenario-specific values <strong>SHOULD</strong> remain visible and consistent.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-19" href="#TEST-19">TEST-19</a>
+</div><h3>Use predictable values</h3><div class="guide"><p>Prefer known IDs, dates and ordinary values. Keep generated volume, boundary and property-based cases reproducible.</p>
+</div><div class="formal">
+<p>Inputs <strong>SHOULD</strong> use known IDs, dates and values. Generated cases <strong>MUST</strong> be reproducible.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-20" href="#TEST-20">TEST-20</a>
+</div><h3>Parameterize variations of the same rule</h3><div class="guide"><p>Use <code>Theory</code> and <code>InlineData</code> for the same rule and outcome pattern. Include expected values for calculations. Separate distinct rules into facts. Use <code>MemberData</code> for complex inputs and name or split opaque rows of booleans.</p>
+</div><div class="formal">
+<p>Variations of one rule <strong>SHOULD</strong> use theories with explicit expected outcomes. Complex rows <strong>MAY</strong> use <code>MemberData</code>. Distinct rules <strong>SHOULD</strong> use separate facts.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-21" href="#TEST-21">TEST-21</a>
+</div><h3>Determine the time in the application service and pass it to the rule</h3><div class="guide"><p>Inject <code>TimeProvider</code>, convert to the business time zone and pass an explicit date to domain logic. Test fixed boundaries and a conversion where local and UTC dates differ.</p>
+</div><div class="formal">
+<p>Application services <strong>SHOULD</strong> obtain time via <code>TimeProvider</code>, convert to the business zone and pass explicit dates to rules. Tests <strong>SHOULD</strong> cover boundaries and differing local and UTC dates.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-22" href="#TEST-22">TEST-22</a>
+</div><h3>Verify the meaning of exceptions and the absence of unwanted side effects</h3><div class="guide"><p>Check the specific exception, relevant contract details and omitted actions. Distinguish new writes from initial state. Assert wording only when required. Test user-facing text in presentation under FEL-02.</p>
+</div><div class="formal">
+<p>Tests <strong>MUST</strong> verify the relevant exception type, contract facts and prohibited effects. Wording <strong>SHOULD</strong> be asserted only when contractual or testing presentation.</p>
+
+</div></article>
+</section>
+<section id="chapter-27"><h2><small>Chapter 27</small>Integration and database tests</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="TEST-23" href="#TEST-23">TEST-23</a>
+</div><h3>Test persistence with the project's database engine</h3><div class="guide"><p>Use doubles in unit tests. Test persistence against a separate database with the production engine and provider. Explain any substitute and its limits. Use Podman locally and reuse the database within a run where suitable. The original build environment lacked Podman on 2026-12-15 and used an existing test database. Verify current conditions, separate configuration and follow TEST-51.</p>
+</div><div class="formal">
+<p>Persistence tests <strong>SHOULD</strong> use a separate database with the production engine and provider. Authors <strong>MUST</strong> disclose substitutes and limitations. Local tests <strong>SHOULD</strong> use Podman where available.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-24" href="#TEST-24">TEST-24</a>
+</div><h3>Create and upgrade the schema using the project's usual process</h3><div class="guide"><p>Use the normal deployment mechanism. Reserve <code>EnsureCreated</code> for cases independent of deployment. Test upgrades separately from fresh installations with synthetic data and verify preservation.</p>
+</div><div class="formal">
+<p>Schema tests <strong>SHOULD</strong> use normal deployment mechanisms and test fresh installations and upgrades separately. Upgrades <strong>MUST</strong> verify data preservation. <code>EnsureCreated</code> <strong>MAY</strong> serve deployment-independent cases.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-25" href="#TEST-25">TEST-25</a>
+</div><h3>Isolate test data without rollback</h3><div class="guide"><p>Avoid rollback for isolation or cleanup. Preserve normal units of work and production transactions. Unique records suffice for scoped reads and writes. Reset only an exclusive database. In shared databases, scope data by run and test and clean up only your own records. Counts and paging need an isolated selection or an exclusive baseline.</p>
+</div><div class="formal">
+<p>Tests <strong>MUST NOT</strong> rely on rollback for isolation. Only exclusive databases <strong>MAY</strong> be reset. Shared tests <strong>MUST</strong> scope records by run and test and clean up only their own data. Counts and paging need isolated selections.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-26" href="#TEST-26">TEST-26</a>
+</div><h3>Set up preconditions independently of the behavior under test</h3><div class="guide"><p>Use <code>DbContext</code> directly for simple setup, a dedicated class for larger or repeated arrangements and SQL for special states. Use the repository when testing the whole sequence. Respect DB-01.</p>
+</div><div class="formal">
+<p>Setup <strong>SHOULD</strong> be independent of the operation under test. Authors <strong>MAY</strong> use a context, dedicated fixture or SQL for special states and repositories for full sequences.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-27" href="#TEST-27">TEST-27</a>
+</div><h3>Choose assertions based on the question the test should answer</h3><div class="guide"><p>Read through the repository for the consumer's perspective. Verify persistence with a fresh context and <code>AsNoTracking</code> when tracking or mapping could conceal defects. Use SQL for storage details.</p>
+</div><div class="formal">
+<p>Consumer assertions <strong>SHOULD</strong> read through the repository. Storage assertions <strong>SHOULD</strong> use a fresh untracked context or SQL when mapping or tracking could mask defects.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-28" href="#TEST-28">TEST-28</a>
+</div><h3>Use the smallest test scope that exercises the behavior</h3><div class="guide"><p>Cover mapping in repository tests, application flows at service level and HTTP, serialization and authorization at the API boundary. Avoid duplicating scenarios across levels.</p>
+</div><div class="formal">
+<p>Tests <strong>SHOULD</strong> use the smallest scope that exercises the behavior and avoid repeating scenarios across layers.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-29" href="#TEST-29">TEST-29</a>
+</div><h3>Show the full sequence when the order of writes matters</h3><div class="guide"><p>For EF-08, read a model, save a note in another unit of work, then update status using the earlier model. Verify both the surviving note and the changed status so a skipped update also fails.</p>
+</div><div class="formal">
+<p>Order-sensitive tests <strong>MUST</strong> show the write sequence. An EF-08 regression test <strong>SHOULD</strong> verify both preservation of a later note and successful status update from an older model.</p>
+
+</div></article>
+</section>
+<section id="chapter-28"><h2><small>Chapter 28</small>API tests and external integrations</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="TEST-30" href="#TEST-30">TEST-30</a>
+</div><h3>Test your APIs over HTTP</h3><div class="guide"><p>Use <code>WebApplicationFactory</code> and <code>HttpClient</code>. Substitute dependencies for binding, validation and error tests. Exercise real application logic, repositories and a test database with simulated external systems for flows. Launch separately for selected end-to-end tests. Unit-test controllers only for their own logic.</p>
+</div><div class="formal">
+<p>API tests <strong>SHOULD</strong> use HTTP through <code>WebApplicationFactory</code> and <code>HttpClient</code>. Flow tests <strong>SHOULD</strong> exercise real services and repositories with simulated external systems. Controller units <strong>MAY</strong> test local logic.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-31" href="#TEST-31">TEST-31</a>
+</div><h3>Reuse the application's registrations</h3><div class="guide"><p>Override endpoints and connections through configuration first. Use <code>ConfigureTestServices</code> for remaining substitutions. Keep test branches out of production code.</p>
+</div><div class="formal">
+<p>Tests <strong>SHOULD</strong> reuse application registrations, override configuration first and use <code>ConfigureTestServices</code> where necessary. Production code <strong>MUST NOT</strong> branch for tests.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-32" href="#TEST-32">TEST-32</a>
+</div><h3>Verify the contract the consumer sees</h3><div class="guide"><p>Check status and relevant DTO fields. Inspect raw JSON for names, formats, types and omitted fields because shared DTO changes can mask contract drift. Consider snapshots for large stable contracts.</p>
+</div><div class="formal">
+<p>Contract tests <strong>MUST</strong> verify consumer-visible status and relevant values. They <strong>SHOULD</strong> inspect raw JSON for names, types, formats and omissions. Large stable contracts <strong>MAY</strong> use snapshots.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-33" href="#TEST-33">TEST-33</a>
+</div><h3>Replace external dependencies at the appropriate level</h3><div class="guide"><p>Substitute the client interface in service tests. Exercise the real client with a simulated <code>HttpMessageHandler</code>. Consider a server or library for more demanding simulations.</p>
+</div><div class="formal">
+<p>Service tests <strong>SHOULD</strong> replace the client interface. Client tests <strong>SHOULD</strong> exercise the real client with a simulated HTTP handler or server.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-34" href="#TEST-34">TEST-34</a>
+</div><h3>Keep test JSON independent of the client's DTO</h3><div class="guide"><p>Write short JSON inline and keep longer or reused responses in files. Serialize DTOs only when representation is immaterial. Test deserialization independently.</p>
+</div><div class="formal">
+<p>Deserialization fixtures <strong>MUST</strong> be independent of the client DTO. Tests <strong>MAY</strong> serialize DTOs when wire representation is irrelevant.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-35" href="#TEST-35">TEST-35</a>
+</div><h3>Choose failure scenarios based on contract and risk</h3><div class="guide"><p>Cover success and relevant failures per endpoint. Test common technical failures where handled and method-specific mappings under API-09. Consider malformed JSON, empty bodies, timeout and cancellation by risk. Distinguish <code>Find</code> returning <code>null</code> from <code>Get</code> throwing. For HTTP 409, verify known problem details and preservation of status and problem type in <code>UnexpectedApiResponseException</code> for unknown types.</p>
+</div><div class="formal">
+<p>Tests <strong>SHOULD</strong> cover success, endpoint-specific errors and relevant technical risks. They <strong>MUST</strong> distinguish optional from required misses and verify preservation of unknown problem identifiers and statuses where applicable.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-36" href="#TEST-36">TEST-36</a>
+</div><h3>Define responsibility for testing real external systems</h3><div class="guide"><p>In the original team, an integration tester covered live external systems. The agent covers local API, database and simulated client tests. A separate live suite is outside the default scope.</p>
+</div><div class="formal">
+<p>Teams <strong>SHOULD</strong> assign responsibility for live integrations explicitly. Agent verification <strong>SHOULD</strong> default to local and simulated systems.</p>
+
+</div></article>
+</section>
+<section id="chapter-29"><h2><small>Chapter 29</small>Blazor tests and UI verification</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="TEST-37" href="#TEST-37">TEST-37</a>
+</div><h3>Test at the level where the fault can be detected</h3><div class="guide"><p>Unit-test presentation logic, use bUnit for components and Playwright for browser behavior. Avoid duplicating coverage or testing trivial markup.</p>
+</div><div class="formal">
+<p>Presentation tests <strong>SHOULD</strong> use units for logic, bUnit for components and Playwright for browser behavior.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-38" href="#TEST-38">TEST-38</a>
+</div><h3>Verify what users see and can do</h3><div class="guide"><p>Check visible outcomes and relevant service calls. Compare full markup only when required. Under BLZ-11, a stale error must stay hidden while the newer request's loading indicator remains visible.</p>
+</div><div class="formal">
+<p>Tests <strong>SHOULD</strong> verify visible outcomes, available actions and relevant calls. Stale failures <strong>MUST NOT</strong> obscure a newer loading state.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-39" href="#TEST-39">TEST-39</a>
+</div><h3>Find elements by role, name and label</h3><div class="guide"><p>Prefer accessible selectors. Use stable <code>data-testid</code> values when needed. Avoid dependence on layout, CSS classes and position.</p>
+</div><div class="formal">
+<p>Browser tests <strong>SHOULD</strong> locate elements by role, accessible name or label. Stable test IDs <strong>MAY</strong> be used when necessary.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-40" href="#TEST-40">TEST-40</a>
+</div><h3>Keep the user flow visible in the test</h3><div class="guide"><p>Keep actions and checks explicit. Extract repeated details into helpers and use a Page Object for substantial shared flows. Scope repeated validation messages to the relevant field or area.</p>
+</div><div class="formal">
+<p>Tests <strong>SHOULD</strong> expose actions and outcomes and scope repeated messages to their field. Shared flows <strong>MAY</strong> use a Page Object.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-41" href="#TEST-41">TEST-41</a>
+</div><h3>Set up preconditions separately from the user's action</h3><div class="guide"><p>Prepare data through the database or API. Use the UI for setup when those steps are under test. Prefer stable read-only reference data and follow TEST-25.</p>
+</div><div class="formal">
+<p>Setup <strong>SHOULD</strong> use isolated database or API data, reserving UI setup for steps under test.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-42" href="#TEST-42">TEST-42</a>
+</div><h3>Maintain existing browser tests and extend them according to risk</h3><div class="guide"><p>Prioritize critical flows, complex forms, navigation, lifecycle behavior and regressions hard to detect at lower levels. Apply TEST-07 and TEST-36.</p>
+</div><div class="formal">
+<p>Authors <strong>SHOULD</strong> maintain existing browser tests and extend them for critical flows, complex states and risks undetectable at lower levels.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-43" href="#TEST-43">TEST-43</a>
+</div><h3>Verify changes in the running UI</h3><div class="guide"><p>Open the running view whenever possible. Check relevant viewport sizes, interactions, states, validation, success, accessibility, focus, keyboard use and browser console. Fix issues and retest. Report blocked checks.</p>
+</div><div class="formal">
+<p>Authors <strong>SHOULD</strong> exercise changed views across relevant sizes, interactions, states, accessibility, keyboard and focus behavior, and inspect console errors. They <strong>MUST</strong> report blocked checks and retest fixes.</p>
+
+</div></article>
+</section>
+<section id="chapter-30"><h2><small>Chapter 30</small>Regression tests, verification and agent authority</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="TEST-44" href="#TEST-44">TEST-44</a>
+</div><h3>Reproduce the bug before fixing it when practical</h3><div class="guide"><p>When practical, make a regression test fail for the intended reason and pass after the fix. For typos, visual issues, environmental defects or disproportionate setup, explain the alternative verification.</p>
+</div><div class="formal">
+<p>Where practical, a regression test <strong>SHOULD</strong> fail for the intended reason before a fix and pass afterward. Authors <strong>SHOULD</strong> explain alternative verification.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-45" href="#TEST-45">TEST-45</a>
+</div><h3>Choose the order of work freely for new development</h3><div class="guide"><p>New features have no prescribed order for writing tests and implementation.</p>
+</div><div class="formal">
+<p>New feature tests <strong>MAY</strong> precede or follow implementation.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-46" href="#TEST-46">TEST-46</a>
+</div><h3>Establish a baseline for existing test failures</h3><div class="guide"><p>Record existing failures by identity. Continue independent work and flag failures whose origin remains uncertain.</p>
+</div><div class="formal">
+<p>Authors <strong>SHOULD</strong> identify existing failures, flag uncertain origins and continue independent work.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-47" href="#TEST-47">TEST-47</a>
+</div><h3>Preserve the test's intended guarantees when a requirement changes</h3><div class="guide"><p>Adapt tests to clear requirement changes while preserving unaffected guarantees. Raise conflicts and avoid weakening tests simply to pass.</p>
+</div><div class="formal">
+<p>Changed tests <strong>MUST</strong> retain unaffected guarantees. Authors <strong>MUST NOT</strong> weaken assertions solely to make tests pass.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-48" href="#TEST-48">TEST-48</a>
+</div><h3>Investigate inconsistent test results</h3><div class="guide"><p>Capture the first error and conditions. Rerun alone and in the original context. Investigate order, shared data, async races and environment. Fix causes, avoid masking failures with retries and disclose intermittent results even after a pass.</p>
+</div><div class="formal">
+<p>Authors <strong>SHOULD</strong> record intermittent failures and reproduce them alone and in context. They <strong>MUST</strong> disclose inconsistent results and <strong>MUST NOT</strong> mask them with retries.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-49" href="#TEST-49">TEST-49</a>
+</div><h3>Expand test runs incrementally based on risk</h3><div class="guide"><p>Start focused, then build and run fast unit tests, affected integration and UI tests, consumers and broader suites. Run the full suite when appropriate and permitted. Justify a subset for large suites.</p>
+</div><div class="formal">
+<p>Verification <strong>SHOULD</strong> expand from focused tests to builds, units, integrations, UI, consumers and wider suites according to risk. Authors <strong>SHOULD</strong> justify limited coverage.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-50" href="#TEST-50">TEST-50</a>
+</div><h3>Report verification in proportion to the task</h3><div class="guide"><p>Give a concise summary, counts or structured results as appropriate. Identify failures, verification gaps and which failures are new, pre-existing or unresolved.</p>
+</div><div class="formal">
+<p>Reports <strong>MUST</strong> identify verification gaps and distinguish new, existing and unresolved failures. Detail <strong>SHOULD</strong> match scope.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="TEST-51" href="#TEST-51">TEST-51</a>
+</div><h3>Work independently on local tasks and obtain approval for shared environments</h3><div class="guide"><p>Check actual destinations, including scripts. Obtain explicit approval before any shared change, even indirect or temporary. Describe the action, environment and effect. Independently use local Podman resources, test databases, test pages, synthetic data, dependency restore, builds and logs. Seek local alternatives. Protect persistent resources and others' data.</p>
+</div><div class="formal">
+<p>Agents <strong>MAY</strong> independently use isolated local resources and synthetic data. They <strong>MUST</strong> check actual destinations, protect others' data and obtain explicit approval before any shared change, including indirect or temporary changes. Requests <strong>MUST</strong> identify action, environment and effect.</p>
+
+</div></article>
+</section>
+<section id="chapter-31"><h2><small>Chapter 31</small>Comments and documentation in code</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="DOK-01" href="#DOK-01">DOK-01</a>
+</div><h3>Explain why a decision was made</h3><div class="guide"><p>Explain non-obvious reasons near the decision. Avoid repeating code or an adequate contract.</p>
+</div><div class="formal">
+<p>Comments <strong>SHOULD</strong> explain non-obvious reasons near the decision and avoid repeating the implementation.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DOK-02" href="#DOK-02">DOK-02</a>
+</div><h3>Use blank lines to group related steps</h3><div class="guide"><p>Avoid routine step labels. Extract distinct responsibilities when the flow becomes obscure and keep important calls visible.</p>
+</div><div class="formal">
+<p>Blank lines <strong>SHOULD</strong> group related steps. Distinct responsibilities <strong>SHOULD</strong> be extracted when the flow becomes unclear.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DOK-03" href="#DOK-03">DOK-03</a>
+</div><h3>Document what callers need to know</h3><div class="guide"><p>Use selective XML documentation internally. Explain what reads include, what updates cover and what happens on a miss. Document public APIs more extensively.</p>
+</div><div class="formal">
+<p>Documentation <strong>SHOULD</strong> explain read scope, write scope and missing results. Public APIs <strong>SHOULD</strong> provide fuller caller contracts.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DOK-04" href="#DOK-04">DOK-04</a>
+</div><h3>Document the contract on the interface</h3><div class="guide"><p>Place shared documentation on the interface. Prefer <code>&lt;inheritdoc /&gt;</code> on implementations when useful, or document only the interface. Keep implementation details near the code.</p>
+</div><div class="formal">
+<p>Shared documentation <strong>SHOULD</strong> reside on the interface. Implementations <strong>MAY</strong> use <code>&lt;inheritdoc /&gt;</code>.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DOK-05" href="#DOK-05">DOK-05</a>
+</div><h3>Document exceptions that affect how callers respond</h3><div class="guide"><p>Use <code>&lt;exception&gt;</code> for each actionable exception subtype and its trigger, including integration failures.</p>
+</div><div class="formal">
+<p>XML documentation <strong>SHOULD</strong> identify each actionable exception subtype and trigger with <code>&lt;exception&gt;</code>.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DOK-06" href="#DOK-06">DOK-06</a>
+</div><h3>Use TODO to describe a known technical limitation</h3><div class="guide"><p>Explain the reason and removal condition. Link an issue when readily available. Complete work within scope.</p>
+</div><div class="formal">
+<p>A TODO <strong>MUST</strong> explain the limitation and removal condition and <strong>SHOULD</strong> link an available issue.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DOK-07" href="#DOK-07">DOK-07</a>
+</div><h3>Do not use regions</h3><div class="guide"><p>Avoid <code>#region</code>, including in tests. Reorder or split the code.</p>
+</div><div class="formal">
+<p>Authors <strong>MUST NOT</strong> use <code>#region</code>, including in tests.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="DOK-08" href="#DOK-08">DOK-08</a>
+</div><h3>Follow the codebase's documentation language</h3><div class="guide"><p>In Swedish business systems, default to Swedish where conventions are absent. Preserve established terminology and identifiers.</p>
+</div><div class="formal">
+<p>Documentation <strong>SHOULD</strong> follow the established language and preserve identifiers. Swedish business systems <strong>SHOULD</strong> default to Swedish.</p>
+
+</div></article>
+</section>
+<section id="chapter-32"><h2><small>Chapter 32</small>Code formatting</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="FMT-01" href="#FMT-01">FMT-01</a>
+</div><h3>Use Allman braces except in JavaScript</h3><div class="guide"><p>Place braces on separate lines. Use K&amp;R in JavaScript. Include braces even for a single statement.</p>
+</div><div class="formal">
+<p>C# <strong>MUST</strong> use Allman braces. JavaScript <strong>SHOULD</strong> use K&amp;R. Single statements <strong>MUST</strong> retain braces.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FMT-02" href="#FMT-02">FMT-02</a>
+</div><h3>Use four spaces by default</h3><div class="guide"><p>Respect existing indentation. The default also applies to JavaScript.</p>
+</div><div class="formal">
+<p>Indentation <strong>SHOULD</strong> use four spaces unless local conventions differ, including in JavaScript.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FMT-03" href="#FMT-03">FMT-03</a>
+</div><h3>Use 120 characters as a guideline</h3><div class="guide"><p>Wrap earlier or occasionally later for readability. See LINQ-05 and UI-01.</p>
+</div><div class="formal">
+<p>Lines <strong>SHOULD</strong> stay within 120 characters. Readability <strong>MAY</strong> justify earlier or later wrapping.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FMT-04" href="#FMT-04">FMT-04</a>
+</div><h3>Wrap method signatures according to length and complexity</h3><div class="guide"><p>Keep short signatures together. Otherwise break after the opening parenthesis, indent one parameter per line and close after the last. No fixed count applies.</p>
+</div><div class="formal">
+<p>Short signatures <strong>SHOULD</strong> remain together. Wrapped signatures <strong>SHOULD</strong> break after the opening parenthesis, indent one parameter per line and close after the last.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FMT-05" href="#FMT-05">FMT-05</a>
+</div><h3>Format method calls according to argument complexity</h3><div class="guide"><p>Keep short calls together regardless of declaration layout. Place long or complex arguments on separate lines.</p>
+</div><div class="formal">
+<p>Calls <strong>SHOULD</strong> wrap according to their own complexity. Long or complex arguments <strong>SHOULD</strong> occupy separate lines.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FMT-06" href="#FMT-06">FMT-06</a>
+<a id="FMT-07" href="#FMT-07">FMT-07</a>
+</div><h3>Format object and collection initializers without trailing commas</h3><div class="guide"><p>Keep a single short property assignment compact. Give multiple assignments separate lines. Omit the final comma in object and collection initializers, including multiline forms.</p>
+</div><div class="formal">
+<p><b>FMT-06</b> One short initializer assignment <strong>MAY</strong> stay compact. Multiple assignments <strong>SHOULD</strong> occupy separate lines.</p>
+
+<p><b>FMT-07</b> Object and collection initializers <strong>MUST</strong> omit trailing commas, including in multiline forms.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FMT-08" href="#FMT-08">FMT-08</a>
+<a id="FMT-09" href="#FMT-09">FMT-09</a>
+</div><h3>Separate control structures and return statements with blank lines</h3><div class="guide"><p>Separate control structures from adjacent statements in the same block. Keep <code>if</code> and <code>else</code> together, as well as <code>try</code>, <code>catch</code> and <code>finally</code>. Leave a blank line before <code>return</code> when another statement precedes it in that block.</p>
+</div><div class="formal">
+<p><b>FMT-08</b> Blank lines <strong>SHOULD</strong> separate control structures from adjacent statements in the same block. Related clauses such as <code>if</code> and <code>else</code> <strong>SHOULD</strong> remain together.</p>
+
+<p><b>FMT-09</b> A return following another statement in the same block <strong>MUST</strong> have a preceding blank line.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="FMT-10" href="#FMT-10">FMT-10</a>
+</div><h3>Keep simple classes compact</h3><div class="guide"><p>Group simple fields and properties compactly. Separate larger groups and substantial or attributed members with blank lines. Keep attributes attached.</p>
+</div><div class="formal">
+<p>Simple fields and properties <strong>MAY</strong> remain compact. Substantial or attributed members <strong>SHOULD</strong> be separated by blank lines with attributes attached.</p>
+
+</div></article>
+</section>
+<section id="chapter-33"><h2><small>Chapter 33</small>Class structure, namespaces and files</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="STR-01" href="#STR-01">STR-01</a>
+</div><h3>Group class members by kind</h3><div class="guide"><p>Order constants, static fields, private instance fields, constructors, properties, public methods, internal methods, private methods and nested types. Split separate responsibilities.</p>
+</div><div class="formal">
+<p>Members <strong>SHOULD</strong> appear in this order — constants, static fields, private instance fields, constructors, properties, public methods, internal methods, private methods and nested types.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="STR-02" href="#STR-02">STR-02</a>
+</div><h3>Group public methods before helpers</h3><div class="guide"><p>Private helpers may follow first-use order. Avoid continual reshuffling.</p>
+</div><div class="formal">
+<p>Public methods <strong>SHOULD</strong> precede helpers. Private methods <strong>MAY</strong> follow first-use order.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="STR-03" href="#STR-03">STR-03</a>
+</div><h3>Use file-scoped namespaces</h3><div class="guide"><p>Use one file-scoped namespace for the C# types in a file.</p>
+</div><div class="formal">
+<p>C# files declaring namespaced types <strong>MUST</strong> use one file-scoped namespace.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="STR-04" href="#STR-04">STR-04</a>
+<a id="STR-05" href="#STR-05">STR-05</a>
+</div><h3>Place using directives before the namespace with System first</h3><div class="guide"><p>Place explicit imports before the namespace. Sort <code>System</code> and its descendants first, then remaining imports alphabetically. Omit blank lines between groups and leave one before the namespace.</p>
+</div><div class="formal">
+<p><b>STR-04</b> Explicit imports <strong>MUST</strong> precede the namespace with one blank line before the namespace.</p>
+
+<p><b>STR-05</b> Imports <strong>SHOULD</strong> sort <code>System</code> and its descendants first, then other imports alphabetically without blank lines between groups.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="STR-06" href="#STR-06">STR-06</a>
+</div><h3>Use implicit usings and add custom global usings sparingly</h3><div class="guide"><p>Prefer SDK implicit usings and file-specific imports. Reserve custom global imports for nearly universal dependencies such as <code>Xunit</code> in tests.</p>
+</div><div class="formal">
+<p>Projects <strong>SHOULD</strong> use implicit SDK imports and file-specific imports. Custom global imports <strong>SHOULD</strong> serve nearly universal dependencies.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="STR-07" href="#STR-07">STR-07</a>
+</div><h3>Start with one type per file</h3><div class="guide"><p>Small closely related models or DTOs may share a file. Split them when they grow or become independent.</p>
+</div><div class="formal">
+<p>Files <strong>SHOULD</strong> contain one type. Small, closely related models or DTOs <strong>MAY</strong> share a file.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="STR-08" href="#STR-08">STR-08</a>
+</div><h3>Name the file after the type</h3><div class="guide"><p>Preserve the full type name, including interface prefixes and Swedish letters. Allow conventional names such as <code>Program.cs</code>, <code>GlobalUsings.cs</code> and related Blazor files.</p>
+</div><div class="formal">
+<p>Filenames <strong>SHOULD</strong> preserve the full type name including interface prefixes and Swedish letters. Conventional entry points, global imports and Blazor companion files <strong>MAY</strong> differ.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="STR-09" href="#STR-09">STR-09</a>
+</div><h3>Order properties by meaning</h3><div class="guide"><p>Put IDs first, group related business data, then list relationships and metadata. Place calculated values last.</p>
+</div><div class="formal">
+<p>Properties <strong>SHOULD</strong> group IDs, business data, relationships, metadata and calculated values in that order.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="STR-10" href="#STR-10">STR-10</a>
+</div><h3>Follow the folder structure in namespaces by default</h3><div class="guide"><p>Start with the root namespace and append folders. Omit folders used solely for sorting under DI-08.</p>
+</div><div class="formal">
+<p>Namespaces <strong>SHOULD</strong> follow the root namespace and folders. Authors <strong>MAY</strong> omit folders used only for sorting.</p>
+
+</div></article>
+</section>
+<section id="chapter-34"><h2><small>Chapter 34</small>Type checks, return values and helper methods in C#</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="CS-01" href="#CS-01">CS-01</a>
+</div><h3>Combine type checks and assignment</h3><div class="guide"><p>Bind the value in an <code>is</code> pattern or an <code>is not</code> guard under FL-05.</p>
+</div><div class="formal">
+<p>Type checks <strong>SHOULD</strong> bind values directly in an <code>is</code> pattern or <code>is not</code> guard.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="CS-02" href="#CS-02">CS-02</a>
+</div><h3>Give natural and recurring results a dedicated type</h3><div class="guide"><p>A few named tuple elements can suit a private local result. Use named public results and prefer a record for natural concepts or recurring results, even private date ranges.</p>
+</div><div class="formal">
+<p>Public results <strong>MUST</strong> have named types. Recurring concepts <strong>SHOULD</strong> use records. Small private local results <strong>MAY</strong> use named tuples.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="CS-03" href="#CS-03">CS-03</a>
+</div><h3>Limit out parameters to established Try patterns</h3><div class="guide"><p>Use <code>TryParse</code> or <code>TryGetValue</code> for expected technical misses. Avoid extra business results through <code>out</code>.</p>
+</div><div class="formal">
+<p>Authors <strong>SHOULD</strong> reserve <code>out</code> for established technical Try patterns and <strong>MUST NOT</strong> use it to convey extra business results.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="CS-04" href="#CS-04">CS-04</a>
+</div><h3>Use extension methods sparingly</h3><div class="guide"><p>Favor technical operations or external types such as <code>IServiceCollection</code> registrations and shared <code>IQueryable</code> paging. Keep domain rules on owned types and use static mappers for mapping.</p>
+</div><div class="formal">
+<p>Extensions <strong>SHOULD</strong> serve technical operations or external types. Domain rules <strong>SHOULD</strong> stay on owned types and mappings <strong>SHOULD</strong> use static mappers.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="CS-05" href="#CS-05">CS-05</a>
+</div><h3>Limit anonymous types to simple local needs</h3><div class="guide"><p>Use simple local shapes for grouping or Dapper parameters. Avoid long flows with changing anonymous shapes.</p>
+</div><div class="formal">
+<p>Anonymous types <strong>SHOULD</strong> be confined to simple local tasks such as grouping and query parameters.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="CS-06" href="#CS-06">CS-06</a>
+</div><h3>Do not use local functions</h3><div class="guide"><p>This includes static local functions. Inline simple logic or extract a named private method. Make it static when independent of instance state.</p>
+</div><div class="formal">
+<p>Methods <strong>MUST NOT</strong> declare local functions, including static ones. Authors <strong>MAY</strong> inline simple logic or extract a private method.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="CS-07" href="#CS-07">CS-07</a>
+</div><h3>Nest only small private data structures</h3><div class="guide"><p>Place a small private record, model or enum last when only one class needs it. Make types with independent behavior or several consumers standalone.</p>
+</div><div class="formal">
+<p>Only small private data structures used by one class <strong>SHOULD</strong> be nested. Independent behavior or additional consumers <strong>SHOULD</strong> lead to standalone types.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="CS-08" href="#CS-08">CS-08</a>
+</div><h3>Keep interfaces free of implementations</h3><div class="guide"><p>Keep method bodies, forwarding overloads and compatibility logic in classes. Default parameter values remain possible under ASYNC-02.</p>
+</div><div class="formal">
+<p>Interfaces <strong>MUST NOT</strong> contain implementations, including forwarding or compatibility logic. Default parameter values <strong>MAY</strong> be used subject to ASYNC-02.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="CS-09" href="#CS-09">CS-09</a>
+</div><h3>Name arguments whose purpose is hard to infer</h3><div class="guide"><p>Leave clear positional calls concise. Name obscure literals, especially booleans. Repeated groups of named arguments warrant a signature review. Separate independent operations selected by flags.</p>
+</div><div class="formal">
+<p>Ambiguous arguments <strong>SHOULD</strong> be named, particularly Boolean literals. Repeated groups <strong>SHOULD</strong> prompt signature review. Independent flag-selected operations <strong>SHOULD</strong> be separated.</p>
+
+</div></article>
+</section>
+<section id="chapter-35"><h2><small>Chapter 35</small>Working in existing codebases</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="ARB-01" href="#ARB-01">ARB-01</a>
+</div><h3>Distinguish project rules from isolated code examples</h3><div class="guide"><p>Respect explicit requirements and established conventions. Isolated historical choices carry less weight. Favor readable, justified decisions and handle conflicts under ARB-07.</p>
+</div><div class="formal">
+<p>Authors <strong>MUST</strong> respect explicit project requirements and <strong>SHOULD</strong> distinguish established conventions from isolated examples. ARB-07 governs conflicts.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ARB-02" href="#ARB-02">ARB-02</a>
+</div><h3>Match architecture choices to the scope of the change</h3><div class="guide"><p>Follow current architecture for small fixes. A distinct feature can use the preferred approach when it fits naturally. Avoid competing patterns and discuss major decisions.</p>
+</div><div class="formal">
+<p>Small fixes <strong>SHOULD</strong> retain local architecture. Naturally separate features <strong>MAY</strong> use the preferred architecture. Major choices <strong>SHOULD</strong> be discussed.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ARB-03" href="#ARB-03">ARB-03</a>
+</div><h3>Review the entire affected method</h3><div class="guide"><p>Improve the method where natural and leave sound code intact.</p>
+</div><div class="formal">
+<p>Authors <strong>SHOULD</strong> review the whole affected method and preserve sound code.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ARB-04" href="#ARB-04">ARB-04</a>
+</div><h3>Handle discovered defects according to their relevance to the task</h3><div class="guide"><p>Fix related defects. Report independent findings separately and leave that code untouched. Raise serious problems immediately with evidence.</p>
+</div><div class="formal">
+<p>Authors <strong>SHOULD</strong> fix related defects, report unrelated issues separately and escalate serious problems immediately with evidence.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ARB-05" href="#ARB-05">ARB-05</a>
+</div><h3>Match refactoring to risk</h3><div class="guide"><p>Simplify enough to make behavior changes safe. Establish tests first where risk warrants it. Separate wider proposals.</p>
+</div><div class="formal">
+<p>Refactoring <strong>SHOULD</strong> match risk, with tests established first where warranted. Broader proposals <strong>SHOULD</strong> remain separate.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ARB-06" href="#ARB-06">ARB-06</a>
+</div><h3>Distinguish the desired outcome from an explicit implementation choice</h3><div class="guide"><p>Choose a suitable implementation for a requested outcome. Discuss concerns and alternatives for a problematic explicit choice, then respect the informed decision.</p>
+</div><div class="formal">
+<p>Authors <strong>MAY</strong> choose an implementation for a requested outcome. They <strong>SHOULD</strong> discuss material concerns with explicit choices and <strong>MUST</strong> respect informed decisions.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ARB-07" href="#ARB-07">ARB-07</a>
+</div><h3>Time check-ins according to the scope of the task</h3><div class="guide"><p>During feature work, raise consequential choices as they arise and continue independent work. During broad refactoring, leave dependent changes untouched and group open questions at the end with location, rule, impact and recommendation. Escalate serious issues immediately. TEST-51 always applies.</p>
+</div><div class="formal">
+<p>Agents <strong>SHOULD</strong> raise consequential feature choices as they arise. In broad refactoring they <strong>SHOULD</strong> defer dependent edits and group open decisions by location, rule, impact and recommendation. Independent work <strong>SHOULD</strong> continue. Serious issues <strong>MUST</strong> be raised immediately.</p>
+
+</div></article>
+</section>
+<section id="chapter-36"><h2><small>Chapter 36</small>Dependencies, compatibility and technical decisions</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="ARB-08" href="#ARB-08">ARB-08</a>
+</div><h3>Be selective about new NuGet packages</h3><div class="guide"><p>Check existing capabilities and alternatives first. Weigh maintenance, licensing and transitive dependencies. Decide minor additions independently and discuss consequential ones. See TYP-04 and TEST-09.</p>
+</div><div class="formal">
+<p>Authors <strong>SHOULD</strong> evaluate existing alternatives, maintenance, licensing and transitive dependencies before adding packages. They <strong>MAY</strong> decide minor additions and <strong>SHOULD</strong> discuss consequential ones.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ARB-09" href="#ARB-09">ARB-09</a>
+</div><h3>Upgrade only packages required for the task</h3><div class="guide"><p>Limit upgrades to necessary compatible versions.</p>
+</div><div class="formal">
+<p>Upgrades <strong>SHOULD</strong> be limited to necessary compatible versions.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ARB-10" href="#ARB-10">ARB-10</a>
+</div><h3>Assess costs where work takes place</h3><div class="guide"><p>Avoid needless database and network work. Keep small operations simple and measure before adding complexity. Preserve duplicate and missing results under EF-10.</p>
+</div><div class="formal">
+<p>Authors <strong>SHOULD</strong> avoid needless database and network work and measure before adding complexity. Optimizations <strong>MUST</strong> preserve duplicate and missing results.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ARB-11" href="#ARB-11">ARB-11</a>
+</div><h3>Update internal contracts and their consumers together</h3><div class="guide"><p>Keep temporary compatibility only where a staged transition requires it.</p>
+</div><div class="formal">
+<p>Internal contract changes <strong>SHOULD</strong> include all consumers. Temporary compatibility <strong>MAY</strong> support staged transitions.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ARB-12" href="#ARB-12">ARB-12</a>
+</div><h3>Plan external contract transitions around consumer constraints</h3><div class="guide"><p>Identify consumers and deployment order. Preserve compatibility, discuss breaking changes and coordinate migration or versioning. Verify contracts under TEST-32.</p>
+</div><div class="formal">
+<p>External transitions <strong>MUST</strong> account for consumers and deployment order. Authors <strong>SHOULD</strong> preserve compatibility, discuss breaking changes and coordinate migration or versioning.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ARB-13" href="#ARB-13">ARB-13</a>
+</div><h3>Always notify the user of schema changes</h3><div class="guide"><p>Explain every schema change and its impact. Handle routine local changes independently and verify upgrades with synthetic data. Discuss destructive or substantial changes in advance. Shared changes require TEST-51 approval.</p>
+</div><div class="formal">
+<p>Authors <strong>MUST</strong> disclose every schema change and its impact and discuss destructive or substantial changes in advance. Routine local changes <strong>MAY</strong> proceed independently with synthetic upgrade verification. TEST-51 governs shared changes.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ARB-14" href="#ARB-14">ARB-14</a>
+</div><h3>Start with current needs</h3><div class="guide"><p>Accommodate concrete, likely future needs when inexpensive. Avoid speculative infrastructure.</p>
+</div><div class="formal">
+<p>Designs <strong>SHOULD</strong> meet current needs. Inexpensive accommodation of likely requirements <strong>MAY</strong> be included without speculative infrastructure.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ARB-15" href="#ARB-15">ARB-15</a>
+</div><h3>Complete necessary follow-up changes and keep independent proposals separate</h3><div class="guide"><p>Include changes needed for correctness, such as a stable tie-breaker for paging. Report unrelated improvements separately.</p>
+</div><div class="formal">
+<p>Authors <strong>MUST</strong> include necessary follow-up changes and <strong>SHOULD</strong> report independent improvements separately.</p>
+
+</div></article>
+</section>
+<section id="chapter-37"><h2><small>Chapter 37</small>Git, implementation and collaboration</h2>
+<div class="guide"></div>
+<article><div class="ids">
+<a id="ARB-16" href="#ARB-16">ARB-16</a>
+</div><h3>Commit only on explicit request</h3><div class="guide"><p>Make logical commits with relevant tests when requested. Preserve existing staged work.</p>
+</div><div class="formal">
+<p>Agents <strong>MUST</strong> obtain explicit authorization to commit. Commits <strong>SHOULD</strong> be cohesive, include relevant tests and preserve existing staged work.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ARB-17" href="#ARB-17">ARB-17</a>
+</div><h3>Preserve work in progress</h3><div class="guide"><p>Inspect status and diffs. Preserve unrelated edits even in the same file. Avoid resetting or stashing others' work. Clarify conflicts.</p>
+</div><div class="formal">
+<p>Agents <strong>MUST</strong> inspect status and diffs, preserve unrelated edits even in the same file and clarify conflicts. They <strong>MUST NOT</strong> reset or stash others' work.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ARB-18" href="#ARB-18">ARB-18</a>
+</div><h3>Follow the project's workflow</h3><div class="guide"><p>Stay on the current branch by default. Suggest isolation when useful and create a worktree on request. Obtain separate authorization to push or open a pull request.</p>
+</div><div class="formal">
+<p>Agents <strong>SHOULD</strong> follow project workflow and stay on the current branch by default. They <strong>MAY</strong> suggest isolation. Creating a worktree, pushing or opening a pull request requires appropriate authorization for each action.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ARB-19" href="#ARB-19">ARB-19</a>
+</div><h3>Match planning to the size of the task</h3><div class="guide"><p>Reproduce simple defects directly. Give a brief plan for limited changes. Write down baseline, dependencies, goals, files, contracts, schema, steps, verification, risks and questions for large efforts. Continue independent parts of broad refactoring.</p>
+</div><div class="formal">
+<p>Planning <strong>SHOULD</strong> match scope. Large efforts <strong>SHOULD</strong> record baseline, goals, dependencies, files, contracts, schema, steps, tests, risks and questions.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ARB-20" href="#ARB-20">ARB-20</a>
+</div><h3>Complete the entire use case</h3><div class="guide"><p>Cover affected layers, tests, documentation and decisions end to end.</p>
+</div><div class="formal">
+<p>Implementation <strong>MUST</strong> cover the entire use case across affected layers, tests, documentation and decisions.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ARB-21" href="#ARB-21">ARB-21</a>
+</div><h3>Explain technical choices in proportion to their consequences</h3><div class="guide"><p>Compare alternatives on the same criteria. Explain assumptions, costs and the recommendation with examples where useful.</p>
+</div><div class="formal">
+<p>Authors <strong>SHOULD</strong> explain consequential choices, assumptions and costs and assess alternatives against consistent criteria.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ARB-22" href="#ARB-22">ARB-22</a>
+</div><h3>Reconsider the rationale when the user asks a question</h3><div class="guide"><p>Explain the reasoning and assess new evidence. A question alone requires no rewrite. Defend sound decisions or explain and correct a mistake.</p>
+</div><div class="formal">
+<p>Authors <strong>SHOULD</strong> explain their reasoning, reconsider new evidence and correct mistakes. A question alone does not require a change.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ARB-23" href="#ARB-23">ARB-23</a>
+</div><h3>Report the outcome and remaining work</h3><div class="guide"><p>Match detail to scope. Include verification, choices, deviations, database effects, open issues and uncertainty.</p>
+</div><div class="formal">
+<p>Reports <strong>SHOULD</strong> cover outcomes, checks, choices, deviations, database effects, open issues and uncertainty in proportion to scope.</p>
+
+</div></article>
+<article><div class="ids">
+<a id="ARB-24" href="#ARB-24">ARB-24</a>
+</div><h3>Change the standard only with explicit approval</h3><div class="guide"><p>Propose permanent changes separately and update dependent guidance only with approval. Keep project exceptions local.</p>
+</div><div class="formal">
+<p>Permanent changes to this standard and dependent guidance <strong>MUST</strong> receive explicit approval. Project-specific exceptions <strong>MUST</strong> remain local.</p>
+
+</div></article>
+</section>
+<section id="chapter-38"><h2><small>Chapter 38</small>Application and edge cases</h2>
+<div class="guide"><h3 id="use-the-source-materials-together">Use the source materials together</h3>
+<p>The full standard governs decisions, rationale and examples. Refer to rule IDs in discussions. Merge relevant <code>AGENTS.md</code> guidance with local workflows and context boundaries. The new-project <code>.editorconfig</code> template uses <code>root = true</code>. Preserve existing settings when merging, especially indentation for other file types.</p>
+<p>Apply the review checklist selectively and identify affected code and concrete consequences. The standalone client example demonstrates simulated responses.</p>
+<h3 id="choose-where-to-apply-a-rule">Choose where to apply a rule</h3>
+<p>EditorConfig and C# tools cover indentation, namespaces, imports, braces, <code>var</code> and private instance field names. Project files control implicit imports and nullable settings under STR-06 and NULL-04. JavaScript formatters handle K&amp;R.</p>
+<p>Review readability, responsibilities, member order, blank lines, wrapping, regions, local functions and trailing commas manually. Support varies for the 120-character guideline. Naming diagnostics may need manual correction. Disabling IDE0039 suppresses suggestions to introduce local functions. CS-06 still needs review.</p>
+<h3 id="read-related-decisions-together">Read related decisions together</h3>
+<p>DB-06 covers the entire updatable base model. DOM-02 and EF-08 exclude independently edited notes and attachments. KF-12 governs domain model mutability. Database entities and local forms serve distinct purposes under DB-01 and FORM-01.</p>
+<p>API-11 assigns mapping in both directions to the caller. API-06 assigns HTTP error interpretation and client exceptions to the client.</p>
+<p>ARB-13 requires notification for every schema change and advance discussion of major or destructive changes. TEST-51 requires approval before changing shared environments. Project exceptions leave ARB-24 in force.</p>
+</div><div class="formal"><p>Read related clauses together. A full base-model update (DB-06) preserves independently edited children (DOM-02 and EF-08). A client translates HTTP failures (API-06) while its caller maps domain values (API-11). A schema change calls for disclosure (ARB-13) and a shared environment also requires approval (TEST-51).</p>
+<p>Use <a href="https://github.com/East-Garden/EastGuard">EastGuard</a> to locate candidates for review. Check exceptions and unmeasured behavior against the <a href="https://github.com/East-Garden/ReadableCodeStandard/blob/main/en/Review.md">review checklist</a>.</p>
+</div>
+</section>
+    <div class="formal end">
+      <h2>Security considerations</h2>
+      <p>Reviewers should check authorization and input validation at the server boundary, prevent unintended writes and keep diagnostic details out of user-facing messages. Treat projects and build scripts as executable code. Use isolated data when verifying changes.</p>
+
+      <h2>Normative references</h2>
+      <ul>
+<li><a href="https://github.com/East-Garden/ReadableCodeStandard/blob/main/sv/Standard.md">EastGarden Readable Code Standard 1.0, Swedish edition</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc2119">RFC 2119 · Key words for use in RFCs to Indicate Requirement Levels</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8174">RFC 8174 · Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9457#section-3.1.1">RFC 9457 §3.1.1 · The type member</a></li>
+</ul>
+
+    </div>
+    <footer>
+      <a href="https://github.com/East-Garden/ReadableCodeStandard/blob/main/sv/Standard.md" lang="sv">Svensk originaltext</a>
+      <a href="https://github.com/East-Garden/ReadableCodeStandard/blob/main/en/AgentGuide.md">Agent guide</a>
+      <a href="#">Back to top</a>
+    </footer>
+  </main>
+</div>
+</body>
+</html>
