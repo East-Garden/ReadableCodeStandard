@@ -34,6 +34,8 @@ header nav, .brand, .toolbar .wrap, label, .modes, footer, .ids {
 header nav { gap: 24px; font-size: .94rem; font-weight: 600 }
 header a { color: white; text-decoration: none; text-shadow: 0 2px 6px black }
 header a:hover { color: #43d5f5 }
+.checker { background: #0864db; border-radius: 8px; padding: 8px 14px; text-shadow: none }
+.checker:hover { color: white; background: #0756bf }
 .brand { font-size: 1.65rem; letter-spacing: -.05em; font-weight: 700; margin-right: auto }
 .brand img { margin-right: 10px }
 .brand span {
@@ -149,6 +151,10 @@ body.searching :is(details, .end) { display: none }
   main { padding-top: 24px; overflow-wrap: anywhere }
   main p, li { font-size: 1rem }
   article { padding: 21px 0 }
+}
+@media (max-width: 560px) {
+  header .repo { display: none }
+  .checker { padding: 7px 10px }
 }
 @media (max-width: 370px) {
   .brand img { display: none }

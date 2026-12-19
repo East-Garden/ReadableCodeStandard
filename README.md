@@ -10,6 +10,9 @@ and testing the behavior that matters to callers.
 [Open the web reader](https://east.garden/standard/) to search the practical guide
 and formal specification by rule ID or keyword.
 
+[Check your code](https://east.garden/standard/check/) with EastGuard. Paste C# or open a single
+`.cs` file. The checks run in your browser and cover a subset of the standard.
+
 Read the [formal specification](SPECIFICATION.md) for requirements and exceptions.
 Use the [one-page review sheet](assets/review-sheet.pdf) for a quick pass through a change.
 
