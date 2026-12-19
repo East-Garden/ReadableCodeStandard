@@ -7,7 +7,7 @@ and testing the behavior that matters to callers.
 
 ## Version 1.0
 
-[Open the web reader](https://eastgarden-readable-code-standard.copperflour128.chatgpt.site/) to search the practical guide
+[Open the web reader](https://east.garden/standard/) to search the practical guide
 and formal specification by rule ID or keyword.
 
 Read the [formal specification](SPECIFICATION.md) for requirements and exceptions.
