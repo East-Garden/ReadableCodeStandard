@@ -7,11 +7,14 @@ and testing the behavior that matters to callers.
 
 ## Version 1.0
 
+[Open the web reader](https://eastgarden-readable-code-standard.copperflour128.chatgpt.site/) to search the practical guide
+and formal specification by rule ID or keyword.
+
 Read the [formal specification](SPECIFICATION.md) for requirements and exceptions.
 Use the [one-page review sheet](assets/review-sheet.pdf) for a quick pass through a change.
 
-The [web reader](web/README.md) lets you search both editions by rule ID or keyword.
-To read offline, download the repository and open `index.html`.
+To read offline, download the repository and open `index.html`. See the [build instructions](web/README.md)
+to regenerate the reader.
 
 | Resource | English | Svenska |
 |---|---|---|
