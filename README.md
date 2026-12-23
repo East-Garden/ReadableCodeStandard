@@ -44,6 +44,35 @@ await SendInvoiceAsync(invoice, cancellationToken);
 [EastGuard](https://github.com/East-Garden/EastGuard) checks a subset of the rules locally and in the IDE.
 Run `eastguard explain MET-04` to see what the check covers. Use the guide to review exceptions.
 
+## Use and adapt the standard
+
+Anyone can follow the standard, including in commercial projects. Following its rules
+does not change the license of independently written code.
+
+[CC BY-SA 4.0](LICENSE) covers all original material in this repository, including both editions,
+the specification, checklists, artwork, review sheet, code examples, EditorConfig templates
+and web reader code. Third-party material keeps its own terms, including the
+[Space Grotesk font](assets/OFL.txt). [EastGuard](https://github.com/East-Garden/EastGuard)
+is licensed separately.
+
+You may copy, translate, adapt and sell the material. When sharing it, credit East Garden
+and contributors, link to the original where practicable, include the license or a link to it,
+preserve existing notices and identify any changes. Share adaptations under CC BY-SA 4.0
+or another license [permitted by the ShareAlike terms](https://creativecommons.org/licenses/by-sa/4.0/legalcode.en#s3b).
+This also applies when you share adaptations of the code examples or the reader.
+
+For example, a team that shortens the checklist could use the following credit.
+
+> Adapted from the [EastGarden Readable Code Standard](https://github.com/East-Garden/ReadableCodeStandard)
+> by East Garden and contributors. We shortened the checklist for API reviews.
+> Original and adaptation licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+## Help improve the standard
+
+Which rule made you stop during a review? [Share an example](https://github.com/East-Garden/ReadableCodeStandard/issues/new)
+with the rule ID and the wording you would change. We welcome proposals, translations and reviews
+in English and Swedish. See [how to contribute](CONTRIBUTING.md).
+
 ## Origins
 
 The [original documents](https://github.com/East-Garden/EastGuard/tree/22d42395152981bad2f42ef4497bcf638b83e3cd/docs/sources)
