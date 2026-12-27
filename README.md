@@ -30,6 +30,39 @@ to regenerate the reader.
 The Swedish edition governs interpretation. The English guide condenses examples and retains all 271 rule IDs.
 Version 1.0 includes the 18 December 2026 amendment to MET-04.
 
+## Install EastGuard
+
+### Global CLI
+
+Use the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) and curl in PowerShell 7,
+Bash or Zsh. In Windows PowerShell 5.1, replace `curl` with `curl.exe`.
+
+**Run this in a trusted folder without a project file**, such as your home folder.
+If the folder contains a `.csproj`, `dotnet run -` can start that project instead of the installer.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/East-Garden/EastGuard/1d098609c68c50776b2b1789277e5322fdfd5cc4/scripts/Install.cs | dotnet run -
+```
+
+The [pinned installer](https://github.com/East-Garden/EastGuard/blob/1d098609c68c50776b2b1789277e5322fdfd5cc4/scripts/Install.cs)
+checks the latest stable package against its GitHub SHA-256 digest and installs EastGuard as a
+global .NET tool for your account. Run `eastguard --version` to verify it. See
+[installation options](https://github.com/East-Garden/EastGuard/blob/main/docs/Usage.md#installation-options)
+for PATH help, the Windows x64 executable and offline installation.
+
+### Agent skill
+
+For Codex, send this prompt once per agent environment.
+
+```text
+Use $skill-installer to install https://github.com/East-Garden/EastGuard/tree/main/skills/eastguard
+```
+
+In the next turn, try `Use $eastguard to review the current diff against the coding standard.`
+The skill includes all 271 rule IDs, the English specification and the review checklist.
+It can use the global CLI for local scans. See the [skill instructions](https://github.com/East-Garden/EastGuard#install-the-agent-skill)
+for other agents and the [offline ZIP](https://github.com/East-Garden/EastGuard/releases/latest).
+
 ## Applying a rule
 
 MET-04 asks you to name the result of a business operation before passing it on.
