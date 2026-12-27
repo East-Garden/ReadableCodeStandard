@@ -2,6 +2,20 @@
 
 Version 1.0 · 15 December 2026 · [Coding standard](Standard.md) · [Review checklist](Review.md) · [Swedish original](../sv/AGENTS.md)
 
+## Use the EastGuard skill
+
+For Codex, send the following prompt once. The skill works across repositories.
+
+```text
+Use $skill-installer to install https://github.com/East-Garden/EastGuard/tree/main/skills/eastguard
+```
+
+Then ask `Use $eastguard to review the current diff and explain any MET-04 findings.`
+The bundled rules and checklist work offline. For automated checks, use the
+[global CLI](../README.md#global-cli) or the [offline skill package](https://github.com/East-Garden/EastGuard#install-the-agent-skill).
+Inspect coverage and unresolved review items before reporting results. A clean scan alone cannot
+establish conformance.
+
 ## Getting started
 
 - Read project instructions, configuration, nearby code and tests. Follow established language, naming and

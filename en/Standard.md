@@ -17,7 +17,8 @@ and collect open choices for review. Changing this standard requires explicit ap
 
 Use the [review checklist](Review.md) and [agent guide](AgentGuide.md) alongside the rules.
 The [initial matrix](https://github.com/East-Garden/EastGuard/blob/main/docs/sources/en/Matrix.md) indexes decisions by ID. The [live catalog](https://github.com/East-Garden/EastGuard/blob/main/src/EastGuard.Cli/Catalog/Rules.json)
-records which parts EastGuard implements.
+records which parts EastGuard implements. [Install the CLI or agent skill](../README.md#install-eastguard)
+to use the standard in your own projects.
 
 This English edition condenses explanations and examples. The Swedish original contains the complete examples,
 interview references through section 20.24 and source links. Consult it for ambiguous cases.
